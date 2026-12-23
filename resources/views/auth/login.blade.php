@@ -1,4 +1,5 @@
 @extends('blog-layout.app')
+@section('title',__('home.staff-login'))
 
 @section('content')
 <div class="container  ">
@@ -69,5 +70,4 @@
 
             </div>
     </div>
-</div>
 @endsection

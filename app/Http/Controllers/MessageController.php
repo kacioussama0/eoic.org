@@ -18,7 +18,7 @@ class MessageController extends Controller
 
     public function index()
     {
-        $messages = Message::all();
+        $messages = Message::latest()->paginate(15);
         auth()->user()->notifications->markAsRead();
         return view('admin.messages.index',compact('messages'));
     }
@@ -26,7 +26,7 @@ class MessageController extends Controller
 
     public function create()
     {
-        return  view('contact')->with('settings',Setting::first());
+        return  view('contact')->with('settings',Setting::current());
 
     }
 

@@ -1,24 +1,36 @@
-<footer>
-    <div class="footer my-4">
-        <div class="text-center bg-primary py-3 text-light rounded d-flex justify-content-around align-items-center">
-            <img src="{{asset('assets/imgs/logo.svg')}}"  alt="Logo" width="50" class="d-md-block d-none">
-            <p class="mb-0">{{__('forms.all-right-reserved-by') . ' ' . $settings -> display_name()}}</p>
-            <img src="{{asset('assets/imgs/logo.svg')}}"  alt="Logo" width="50" class="d-md-block d-none">
-        </div>
-
+        <footer class="admin-footer">{{__('forms.all-right-reserved-by')}} {{$settings?->display_name()}}</footer>
     </div>
-</footer>
-</div>
 </div>
 
-<!-- Start Scripts -->
+<dialog class="confirm" id="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+        <h2 id="confirm-title">{{__('admin.sure')}}</h2>
+        <p class="confirm__name" dir="auto" data-name></p>
+        <p data-note></p>
+        <div>
+            <button class="btn btn-danger" value="yes" data-action></button>
+            <button class="btn btn-outline-secondary" value="no" autofocus>{{__('admin.cancel')}}</button>
+        </div>
+    </form>
+</dialog>
 
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="{{asset('assets/js/dashboard.js')}}"></script>
-<script src="{{asset('assets/js/mazer.min.js')}}"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js"></script>
-<!-- End Scripts -->
+@livewireScripts
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Forms with data-confirm ask first, naming what they are about to change.
+    document.addEventListener('submit', event => {
+        const form = event.target, dialog = document.getElementById('confirm');
+        if (!form.matches('[data-confirm]')) return;
+        event.preventDefault();
+        dialog.querySelector('[data-name]').textContent = form.dataset.confirm;
+        dialog.querySelector('[data-note]').textContent = form.dataset.note;
+        dialog.querySelector('[data-action]').textContent = form.dataset.action;
+        dialog.returnValue = 'no';
+        dialog.onclose = () => dialog.returnValue === 'yes' && form.submit();
+        dialog.showModal();
+    });
+</script>
+@yield('scripts')
 
 </body>
-
 </html>

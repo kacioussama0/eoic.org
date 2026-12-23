@@ -5,6 +5,8 @@
 
 @section('content')
 
+    <x-admin.assistant :fields="['title']"/>
+
     @livewire('magazine.create')
 
 

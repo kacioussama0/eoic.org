@@ -78,7 +78,7 @@ class Edit extends Component
         ]);
 
         return redirect()->to('admin/magazines')->with([
-            'success'=> 'تم تعديل المجلة بنجاح'
+            'success'=> __('forms.edit-success')
         ]);
 
     }

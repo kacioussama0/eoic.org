@@ -17,7 +17,7 @@ class ProjectController extends Controller
      */
     public function index()
     {
-        $projects = Project::all();
+        $projects = Project::latest()->paginate(15);
         return view('admin.projects.index',compact('projects'));
     }
 

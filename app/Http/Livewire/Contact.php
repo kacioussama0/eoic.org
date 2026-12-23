@@ -5,6 +5,7 @@ namespace App\Http\Livewire;
 use App\Models\Message;
 use App\Notifications\NewJoinUsNotification;
 use Illuminate\Auth\Events\Registered;
+use Illuminate\Support\Js;
 use Livewire\Component;
 
 class Contact extends Component
@@ -37,7 +38,12 @@ class Contact extends Component
         $this->subject = '';
         $this->message = '';
 
-        session()->flash('message', 'تم إرسال الرسالة بنجاح');
+        $this->js('Swal.fire('.Js::from([
+            'title' => '',
+            'text' => __('forms.msg-sent'),
+            'icon' => 'success',
+            'confirmButtonColor' => '#2e3192',
+        ]).')');
 
     }
 

@@ -9,18 +9,18 @@
 
         @csrf
         @method('PATCH')
-        <x-admin.forms.input name="image" title="{{__('forms.card-in-ar')}}" type="file" value="{{old('image')}}"/>
-        <img src="{{asset('storage/' . $card -> image)}}" style="width:150px"/>
-        <x-admin.forms.input name="image_fr" title="{{__('forms.card-in-fr')}}" type="file" value="{{old('image_fr')}}"/>
+        <x-admin.forms.input name="image" :title="__('forms.card-in-ar')" type="file" :value="old('image')"/>
+        <img {{photo_attributes($card->image,'250px')}} style="width:150px"/>
+        <x-admin.forms.input name="image_fr" :title="__('forms.card-in-fr')" type="file" :value="old('image_fr')"/>
 
         @if($card -> image_fr != null)
-            <img src="{{asset('storage/' . $card -> image_fr)}}" style="width:150px"/>
+            <img {{photo_attributes($card->image_fr,'250px')}} style="width:150px"/>
         @endif
 
-        <x-admin.forms.input name="image_en" title="{{__('forms.card-in-en')}}" type="file" value="{{old('image_en')}}"/>
+        <x-admin.forms.input name="image_en" :title="__('forms.card-in-en')" type="file" :value="old('image_en')"/>
 
         @if($card -> image_en != null)
-            <img src="{{asset('storage/' . $card -> image_en)}}" style="width:150px"/>
+            <img {{photo_attributes($card->image_en,'250px')}} style="width:150px"/>
         @endif
 
         <div class="form-check form-switch mb-3">

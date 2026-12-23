@@ -14,7 +14,7 @@ class NewsController extends Controller
      */
     public function index()
     {
-        $news = News::latest()->paginate(6);;
+        $news = News::latest()->paginate(15);;
         return view('admin.news.index',compact('news'));
     }
 

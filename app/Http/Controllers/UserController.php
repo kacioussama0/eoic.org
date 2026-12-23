@@ -20,7 +20,7 @@ class UserController extends Controller
     {
         if(auth()->user()->type == 'super_admin') {
 
-            $users = User::where('id', '<>', Auth::id())->paginate(5);
+            $users = User::withCount('posts')->where('id', '<>', Auth::id())->paginate(15);
             return view('admin.users.index',compact('users'));
         }
         return abort(404);

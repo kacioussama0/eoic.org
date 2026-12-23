@@ -14,6 +14,7 @@ use App\Models\User;
 use App\Models\Video;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\File;
 
@@ -27,16 +28,24 @@ class AdminController extends Controller
 
     public function admin()
     {
-        return view('admin.pages.home')->with('users', User::all())
-            ->with('categories', Category::all())
-            ->with('settings', Setting::first())
-            ->with('posts', Post::all())
-            ->with('tags', Tag::all())
-            ->with('messages', Message::all())
-            ->with('latest_news', News::all())
-            ->with('magazines', Magazine::all())
-            ->with('videos', Video::all())
-            ->with('projects', Project::all());
+        // The dashboard only shows totals, so count everything in a single query.
+        $counts = DB::query();
+
+        foreach ([
+            'users' => User::class,
+            'categories' => Category::class,
+            'posts' => Post::class,
+            'tags' => Tag::class,
+            'messages' => Message::class,
+            'latest_news' => News::class,
+            'magazines' => Magazine::class,
+            'videos' => Video::class,
+            'projects' => Project::class,
+        ] as $name => $model) {
+            $counts->selectSub($model::query()->selectRaw('count(*)'), $name);
+        }
+
+        return view('admin.pages.home', (array) $counts->first())->with('settings', Setting::current());
     }
 
     public function profile()

@@ -15,7 +15,7 @@ class JoinController extends Controller
      */
     public function index()
     {
-        $joins = Join::all();
+        $joins = Join::latest()->paginate(15);
         return view('admin.join-us.index',compact('joins'));
     }
 
@@ -26,7 +26,7 @@ class JoinController extends Controller
      */
     public function create()
     {
-        return view('join')->with('settings',Setting::first());
+        return view('join')->with('settings',Setting::current());
     }
 
     public function destroy($id)

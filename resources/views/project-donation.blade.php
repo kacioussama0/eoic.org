@@ -1,5 +1,5 @@
 @extends('blog-layout.app')
-@section('title','المشاريع')
+@section('title',__('forms.projects'))
 @section('content')
 
     <style>
@@ -71,12 +71,12 @@
                            <div id="card-errors" role="alert"></div>
                        </div>
 
-                       <button>Submit Payment</button>
+                       <button>{{__('forms.donate-now')}}</button>
                    </form>
 
                </div>
                <div class="col-md-6">
-                   <img src="{{asset('storage/' . $project -> thumbnail())}}" alt="" style="width:400px;height: 400px" class="mb-3">
+                   <img {{photo_attributes($project->thumbnail(),'400px')}} loading="lazy" alt="" style="width:400px;height: 400px" class="mb-3">
                    <p>{{$project -> description()}}</p>
                </div>
            </div>

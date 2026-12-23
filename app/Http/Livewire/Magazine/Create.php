@@ -78,7 +78,7 @@ class Create extends Component
         ]);
 
         return redirect()->to('admin/magazines')->with([
-            'success'=> 'تم إضافة المجلة بنجاح'
+            'success'=> __('forms.add-success')
         ]);
 
     }

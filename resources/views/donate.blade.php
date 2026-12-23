@@ -1,5 +1,5 @@
 @extends('blog-layout.app')
-@section('title','تبرع للهيئة')
+@section('title',__('seo.donate.title'))
 
 
 
@@ -9,7 +9,7 @@
     <div class="container-lg">
         <h1 class="pt-5 text-center">{{__('forms.donate-to-organisation')}}</h1>
 
-        <img src="{{asset('assets/imgs/ahseno-ayah.svg')}}" alt="" class="mx-auto d-block img-fluid my-5">
+        <img src="{{asset('assets/imgs/ahseno-ayah.svg')}}" alt="وَأَحْسِنُوا إِنَّ اللَّهَ يُحِبُّ الْمُحْسِنِينَ" lang="ar" class="mx-auto d-block img-fluid my-5">
 
 
 
@@ -23,17 +23,12 @@
 
             <div class="col-md-5">
                 <div class="card border rounded-4 my-5 shadow-sm">
-                    <h3 class="card-header bg-transparent text-center p-3">
-                        نستقبل تبرعاتكم
-                    </h3>
+                    <h2 class="h3 card-header bg-transparent text-center p-3">
+                        {{__('seo.donation.title')}}
+                    </h2>
                     <div class="card-body">
                         <p class="text-muted text-center">
-                            تعتمد الهيئة في تنفيذ أعمالها وتسيير شؤونها على الموارد الآتية:
-                            العطايا بمختلف أنواعها: تبرعات؛ منح؛ وصايا؛ زكوات…الخ.
-                            إيرادات الأنشطة التي تنظمها الهيئة.
-                            المساهمات المالية التي ترد إلى الهيئة من المؤسسات الخاصة والعامة.
-                            مساهمات أخرى يقدمها أعضاءمن الهيئة أو من خارجها.
-                            وتتقيد الهيئة في قبول مواردها المالية بالقوانين النافذة في دولة المقر وفي البلدان التي لها فيها فروع.
+                            {{__('seo.donation.text')}}
                         </p>
                         <div id="donate-button-container ">
                             <div id="donate-button" class="d-flex justify-content-center"></div>
@@ -64,6 +59,5 @@
                 }
             }).render('#donate-button');
         </script>
-    </div>
 
 @endsection

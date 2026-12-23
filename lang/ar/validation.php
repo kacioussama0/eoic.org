@@ -96,7 +96,7 @@ return [
         'numeric' => 'يجب أن تكون قيمة الحقل :attribute مساوية أو أكبر لـ :min.',
         'string' => 'يجب أن يكون طول نص :attribute على الأقل :min حروفٍ/حرفًا',
     ],
-    'multiple_of' => 'The :attribute must be a multiple of :value.',
+    'multiple_of' => 'يجب أن يكون الحقل :attribute من مضاعفات :value.',
     'not_in' => 'الحقل :attribute لاغٍ',
     'not_regex' => 'الحقل :attribute نوعه لاغٍ',
     'numeric' => 'يجب على الحقل :attribute أن يكون رقمًا',
@@ -165,6 +165,16 @@ return [
     */
 
     'attributes' => [
+        'subject' => 'الموضوع',
+        'message' => 'الرسالة',
+        'domain' => 'مجال التطوع',
+        'category' => 'التصنيف',
+        'image' => 'الصورة',
+        'thumbnail' => 'صورة الغلاف',
+        'book' => 'ملف المجلة',
+        'actual_password' => 'كلمة السر الحالية',
+        'new_password' => 'كلمة السر الجديدة',
+        'url' => 'الرابط',
         'name'                  => 'الاسم',
         'username'              => 'اسم المُستخدم',
         'email'                 => 'البريد الالكتروني',
@@ -202,5 +212,9 @@ return [
         'cv' => 'السيرة الذاتية',
         'dob' => 'تاريخ الميلاد'
     ],
-
+    'doesnt_end_with' => 'يجب ألا ينتهي الحقل :attribute بأحد القيم التالية: :values.',
+    'doesnt_start_with' => 'يجب ألا يبدأ الحقل :attribute بأحد القيم التالية: :values.',
+    'max_digits' => 'يجب ألا يحتوي الحقل :attribute على أكثر من :max أرقام.',
+    'min_digits' => 'يجب أن يحتوي الحقل :attribute على :min أرقام على الأقل.',
+    'required_if_accepted' => 'الحقل :attribute مطلوب عند قبول :other.',
 ];

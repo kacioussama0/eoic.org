@@ -1,79 +1,21 @@
 @extends('admin.layouts.app')
 @section('title',__('forms.videos'))
 
-
-
 @section('content')
 
+    <x-admin.toolbar :create="route('videos.create')" :label="__('forms.add-video')"/>
 
-
-    @if (\Session::has('success'))
-        <div class="alert alert-success">
-                <p class="mb-0">{!! \Session::get('success') !!}</p>
-        </div>
-    @endif
-
-
-
-    <a href="{{route('videos.create')}}" class="btn btn-lg btn-primary mb-4">{{__('forms.add-video')}}</a>
-
-
-
-
-    @if(count($videos))
-        <div class="table-responsive rounded">
-
-            <table class="table table-striped table-warning border rounded">
-
-                <thead>
-
-                <tr>
-                    <th>{{__('forms.title')}}</th>
-                    <th>{{__('forms.share')}}</th>
-                    <th>{{__('forms.created-at')}}</th>
-                    <th>{{__('forms.edited-at')}}</th>
-                    <th>{{__('forms.procedures')}}</th>
-                </tr>
-
-                </thead>
-
-                <tbody>
-
-                @foreach($videos as $video)
-
-                    <tr>
-
-                        <td>{{$video->title}}</td>
-                        <td>{{$video->is_published ? 'Yes' : 'No'}}</td>
-                        <td>{{$video -> created_at}}</td>
-                        <td>{{$video -> updated_at}}</td>
-
-                        <td>
-                            <a href="{{route('videos.edit',$video)}}" class="btn btn-success">{{__('forms.edit')}}</a>
-                            <form action="{{route('videos.destroy',$video)}}" method="POST" onsubmit="return confirm('{{__('forms.you-sure')}}')" class="d-inline-block">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger">{{__('forms.delete')}}</button>
-                            </form>
-                        </td>
-
-                    </tr>
-
-                @endforeach
-                </tbody>
-
-            </table>
-
-
-        </div>
-    @else
-        <div class="alert alert-danger py-5 text-center">
-            <h1>{{__('forms.empty')}}</h1>
-        </div>
-
-        @endif
-
-
-    </div>
+    <x-admin.table :records="$videos" :columns="[__('forms.title') => 'is-wide', __('forms.published') => '', __('admin.date') => '']">
+        @foreach($videos as $video)
+            <tr>
+                <td class="is-wide"><div class="cell-media">
+                    @if($video->youtubeId())<img class="thumb thumb--video" src="https://i.ytimg.com/vi/{{$video->youtubeId()}}/default.jpg" alt="" loading="lazy">@endif
+                    <a href="{{route('videos.edit',$video)}}" dir="auto">{{$video->title}}</a></div></td>
+                <td><x-admin.status :on="$video->is_published"/></td>
+                <td><x-admin.date :value="$video->created_at"/></td>
+                <x-admin.actions :name="$video->title" :view="$video->url" :edit="route('videos.edit',$video)" :delete="route('videos.destroy',$video)"/>
+            </tr>
+        @endforeach
+    </x-admin.table>
 
 @endsection

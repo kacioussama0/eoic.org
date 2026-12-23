@@ -11,7 +11,7 @@ class MagazineController extends Controller
 
     public function index()
     {
-        $magazines = Magazine::latest()->paginate(6);
+        $magazines = Magazine::latest()->paginate(15);
         return view('admin.magazines.index',compact('magazines'));
     }
 
@@ -100,8 +100,76 @@ class MagazineController extends Controller
 
     public function books()
     {
-        $magazines = Magazine::latest()->get();
+        $magazines = Magazine::where('is_published',1)->readableIn()->latest()->paginate(20);
+        abort_if($magazines->isEmpty() && $magazines->currentPage() > 1, 404);
+
+        seo()->schema([
+            '@type' => 'CollectionPage',
+            'name' => __('seo.books.title'),
+            'inLanguage' => app()->getLocale(),
+            'mainEntity' => [
+                '@type' => 'ItemList',
+                'itemListElement' => $magazines->values()->map(fn ($magazine, $i) => [
+                    '@type' => 'ListItem',
+                    'position' => $i + 1,
+                    'name' => $magazine->title(),
+                    'url' => canonical_url($magazine->pagePath()),
+                ])->all(),
+            ],
+        ]);
+
         return view('books',compact('magazines'));
+    }
+
+    public function book($magazine)
+    {
+        $magazine = Magazine::where('is_published',1)->findOrFail(Magazine::idFromPath($magazine));
+        $locale = $magazine->bestLocale();
+
+        if (! $magazine->locales()) {
+            abort(404);
+        }
+
+        // Wrong title or a language this issue doesn't exist in: one permanent address.
+        if (rawurldecode(request()->path()) !== rawurldecode(localized_path($magazine->pagePath(), $locale))) {
+            return redirect()->to($magazine->url(), 301);
+        }
+
+        seo()->set([
+            'title' => __('seo.issue', ['title' => $magazine->title()]),
+            'description' => __('seo.issue_description', ['title' => $magazine->title(), 'site' => \App\Models\Setting::current()?->display_name()]),
+            'image' => $magazine->coverUrl(),
+            'photo' => $magazine->thumbnail(),
+            'type' => 'article',
+            'section' => __('home.magazines'),
+            'published' => $magazine->created_at->toIso8601String(),
+            'modified' => $magazine->updated_at->toIso8601String(),
+            'alternates' => $magazine->alternates(),
+        ])->breadcrumb(__('home.magazines'), canonical_url('books'))->breadcrumb($magazine->title());
+
+        seo()->schema(array_filter([
+            '@type' => 'PublicationIssue',
+            '@id' => seo()->canonical() . '#issue',
+            'name' => $magazine->title(),
+            'url' => seo()->canonical(),
+            'inLanguage' => $locale,
+            'image' => $magazine->coverUrl(),
+            'datePublished' => $magazine->created_at->toIso8601String(),
+            'dateModified' => $magazine->updated_at->toIso8601String(),
+            'publisher' => seo()->publisher(),
+            'isAccessibleForFree' => true,
+        ]));
+
+        $others = Magazine::where('is_published',1)->readableIn()->whereKeyNot($magazine->id)->latest()->take(5)->get();
+
+        return view('book',compact('magazine','others'));
+    }
+
+    public function shortBook($id)
+    {
+        $magazine = Magazine::where('is_published',1)->findOrFail(Magazine::idFromPath($id));
+
+        return redirect()->to($magazine->url(), 301);
     }
 
     public function edit(Magazine $magazine)

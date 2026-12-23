@@ -10,7 +10,7 @@
     <h4 class="badge rounded bg-primary p-2" style="font-size: 22px"> {{$post->category->name}}</h4>
 
     <div>
-        <img src="{{!File::exists($post->image) ? asset('storage/' . $post->image) : asset('imgs/logo.svg') }}" alt="" class="mb-3 uk-height-small" style="width: 100% ; height: 100%">
+        <img src="{{storage_url($post->image) ?? asset('assets/imgs/logo.svg')}}" alt="" class="mb-3 uk-height-small" style="width: 100% ; height: 100%">
     </div>
 
     <span class="date">{{date_format($post->created_at,'Y-m-d')}}</span>

@@ -8,6 +8,6 @@ use Illuminate\Http\Request;
 class DonateController extends Controller
 {
     public function index() {
-        return view('donate',['settings' => Setting::first()]);
+        return view('donate',['settings' => Setting::current()]);
     }
 }

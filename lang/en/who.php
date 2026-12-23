@@ -10,8 +10,6 @@
         'our-values' => 'Our Values',
         'message' => 'Message',
         'deal it' => 'required to deal with it',
-        'Imams and preachers' => 'Imams and preachers',
-        'Les réhabiliter et augmenter leur efficacité et répondre aux difficultés' => 'Imams and preachers',
         'beneficiaries' => 'Beneficiaries',
         'countries' => 'The countries in which we operate',
         'switzerland' => 'Switzerland',
@@ -34,8 +32,16 @@
         'finland' => 'Finland',
         'kosovo' => 'Kosovo',
         'netherlands' => 'Netherlands',
-
-    ]
+    'beneficiary-list' => [
+        'Imams and preachers' => 'Training them, raising their skills and addressing the difficulties they face',
+        'Islamic centers' => 'Developing their work and inviting those in charge to unite',
+        'Muslim and non-Muslim European civil society and government institutions' => 'Seeking partnership, cooperation and coordination on joint projects',
+        'Scholars, charities and supporters' => 'Coordinating with them so that they adopt and support the organization’s projects',
+        'Media and journalists' => 'Carrying the organization’s voice to the community, Islamic centers, preachers and European and Muslim public opinion',
+        'New Muslims' => 'Offering them care and guidance',
+        'Students' => 'Caring for them and preparing them to take responsibility for running Islamic centers',
+    ],
+]
 
 
 ?>

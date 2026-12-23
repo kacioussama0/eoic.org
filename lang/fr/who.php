@@ -32,7 +32,16 @@
         'finland' => 'Finlande',
         'kosovo' => 'Kosovo',
         'netherlands' => 'Pays-Bas',
-    ]
+    'beneficiary-list' => [
+        'Les imams et les prédicateurs' => 'Les former, renforcer leurs compétences et répondre à leurs difficultés',
+        'Les centres islamiques' => 'Développer leur action et inviter leurs responsables à s’unir',
+        'Les organismes de la société civile européenne, musulmans et non musulmans, et les institutions gouvernementales' => 'Chercher des partenariats, des collaborations et une coordination pour bâtir des projets communs',
+        'Les savants, les associations caritatives et les donateurs' => 'Coordonner avec eux le parrainage des projets de l’organisation et obtenir leur soutien',
+        'Les médias et les journalistes' => 'Porter la voix de l’organisation auprès de la communauté, des centres islamiques, des prédicateurs et de l’opinion publique européenne et musulmane',
+        'Les nouveaux musulmans' => 'Leur offrir soutien et orientation',
+        'Les étudiants en théologie' => 'Les accompagner et les préparer à la gestion des centres islamiques',
+    ],
+]
 
 
 ?>

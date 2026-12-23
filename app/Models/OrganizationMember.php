@@ -12,19 +12,21 @@ class OrganizationMember extends Model
 
     public function full_name() {
 
-        if(config('app.locale') == 'en' || config('app.locale') == 'fr')
-            return  $this -> name_latin;
-
-        return $this ->  name ;
+        return $this->inLanguage('name', in_array(config('app.locale'), ['en', 'fr']) ? 'name_latin' : 'name');
     }
 
     public function occupation() {
 
-        if(config('app.locale') == 'en')
-            return  $this -> occupation_en;
-        elseif(config('app.locale') == 'fr')
-            return  $this-> occupation_fr;
+        return $this->inLanguage('occupation', match (config('app.locale')) {
+            'en' => 'occupation_en',
+            'fr' => 'occupation_fr',
+            default => 'occupation',
+        });
+    }
 
-        return $this ->occupation ;
+    /** Falls back to Arabic when empty. Some stored texts contain encoded characters such as &#039;. */
+    private function inLanguage(string $arabic, string $column): string {
+
+        return html_entity_decode((string) ($this->$column ?: $this->$arabic), ENT_QUOTES);
     }
 }

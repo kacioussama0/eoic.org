@@ -1,68 +1,27 @@
 @extends('admin.layouts.app')
 @section('title',__('forms.messages'))
 
-
-
 @section('content')
 
-    @include('admin.layouts.success')
+    @if(count($messages))
+        <x-admin.toolbar>
+            <form action="{{route('removeAllMessages')}}" method="POST" data-confirm="{{__('forms.delete-all-message')}} ({{$messages->total()}})" data-note="{{__('admin.forever')}}" data-action="{{__('forms.delete-all-message')}}">
+                @csrf
+                @method('DELETE')
+                <button class="btn btn-outline-danger"><iconify-icon icon="ph:trash"></iconify-icon> {{__('forms.delete-all-message')}}</button>
+            </form>
+        </x-admin.toolbar>
+    @endif
 
-    <form action="{{route('removeAllMessages')}}" method="POST"  onsubmit="return confirm('{{__('forms.you-sure')}}')" class="mb-3">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="btn btn-lg btn-danger">{{__('forms.delete-all-message')}}</button>
+    <x-admin.table :records="$messages" :columns="[__('forms.full-name') => '', __('forms.message') => 'is-wide', __('admin.date') => '']">
+        @foreach($messages as $message)
+            <tr class="is-top">
+                <td><strong dir="auto">{{$message->name}}</strong><br><a href="mailto:{{$message->email}}?subject={{rawurlencode('Re: ' . $message->subject)}}" title="{{__('admin.reply')}}" dir="ltr">{{$message->email}}</a></td>
+                <td class="is-wide" dir="auto"><strong>{{$message->subject}}</strong><p class="cell-text">{{$message->message}}</p></td>
+                <td><x-admin.date :value="$message->created_at"/></td>
+                <x-admin.actions :name="$message->subject" :delete="route('messages.destroy',$message->id)"/>
+            </tr>
+        @endforeach
+    </x-admin.table>
 
-    </form>
-
-@if(count($messages))
-    <div class="table-responsive rounded">
-
-        <table class="table table-striped table-warning border rounded">
-
-            <thead>
-
-                <tr>
-                    <th>{{__('forms.full-name')}}</th>
-                    <th>{{__('forms.email')}}</th>
-                    <th>{{__('forms.subject')}}</th>
-                    <th>{{__('forms.message')}}</th>
-                    <th>{{__('forms.procedures')}}</th>
-                </tr>
-
-            </thead>
-
-            <tbody>
-
-                @foreach($messages as $message)
-
-                    <tr>
-
-                        <td>{{$message->name}}</td>
-                        <td>{{$message->email}}</td>
-                        <td>{{$message->subject}}</td>
-                        <td>{{$message->message}}</td>
-
-                        <td>
-                            <form action="{{route('messages.destroy',$message->id)}}" method="POST" onsubmit="return confirm('{{__('forms.you-sure')}}')" class="d-inline-block">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger">{{__('forms.delete')}}</button>
-                            </form>
-                        </td>
-
-                    </tr>
-
-                @endforeach
-            </tbody>
-
-        </table>
-
-
-    </div>
-@else
-    <div class="alert alert-danger py-5 text-center">
-        <h1>{{__('forms.empty')}}</h1>
-    </div>
-
-@endif
 @endsection

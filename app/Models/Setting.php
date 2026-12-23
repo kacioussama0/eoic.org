@@ -11,6 +11,14 @@ class Setting extends Model
     use HasFactory;
     protected $guarded = [];
 
+    /**
+     * Get the site settings, querying the database only once per request.
+     */
+    public static function current(): ?self
+    {
+        return once(fn () => static::first());
+    }
+
     public function display_name() {
         if(config('app.locale') == 'en')
             return   $this -> blog_name_en;

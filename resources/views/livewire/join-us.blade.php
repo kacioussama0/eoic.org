@@ -8,26 +8,17 @@
 
 
                 <div class="card-body p-3">
-                    @if (session()->has('message'))
-                        <script>
-                            Swal.fire({
-                                title: '',
-                                text: "{{session('message')}}",
-                                icon: 'success',
-                                confirmButtonColor: '#148287',
-                            })
-                        </script>
-                    @endif
 
-                    <form wire:submit.prevent="send" enctype="multipart/form-data">
+                    <form wire:submit="send" enctype="multipart/form-data">
+                        <p>{{__('access.required')}}</p>
 
                         <div class="form-group mb-1 ">
 
                             <label for="name" class="form-label">{{__('forms.full-name')}}</label>
-                            <input type="text" name="name" id="name" placeholder="" class="form-control @error('name') is-invalid @enderror" wire:model="name">
+                            <input type="text" name="name" id="name" placeholder="" class="form-control @error('name') is-invalid @enderror" aria-required="true" @error('name') aria-invalid="true" aria-describedby="name-error" @enderror autocomplete="name" wire:model.live="name">
 
                             @error('name')
-                            <span class="text-danger">{{__($message)}}</span>
+                            <span class="text-danger" id="name-error" role="alert">{{__($message)}}</span>
                             @enderror
 
                         </div>
@@ -38,10 +29,10 @@
                         <div class="form-group mb-1 ">
 
                             <label for="email" class="form-label">{{__('forms.email')}}</label>
-                            <input type="email" name="email" id="email" placeholder="" class="form-control @error('email') is-invalid @enderror" wire:model="email">
+                            <input type="email" name="email" id="email" placeholder="" class="form-control @error('email') is-invalid @enderror" aria-required="true" @error('email') aria-invalid="true" aria-describedby="email-error" @enderror autocomplete="email" wire:model.live="email">
 
                             @error('email')
-                            <span class="text-danger">{{__($message)}}</span>
+                            <span class="text-danger" id="email-error" role="alert">{{__($message)}}</span>
                             @enderror
 
                         </div>
@@ -50,10 +41,10 @@
                         <div class="form-group mb-1 ">
 
                             <label for="phone" class="form-label">{{__('forms.phone')}}</label>
-                            <input type="tel" name="phone" id="phone" placeholder="" class="form-control @error('phone') is-invalid @enderror" wire:model="phone">
+                            <input type="tel" name="phone" id="phone" placeholder="" class="form-control @error('phone') is-invalid @enderror" aria-required="true" @error('phone') aria-invalid="true" aria-describedby="phone-error" @enderror autocomplete="tel" wire:model.live="phone">
 
                             @error('phone')
-                            <span class="text-danger">{{__($message)}}</span>
+                            <span class="text-danger" id="phone-error" role="alert">{{__($message)}}</span>
                             @enderror
 
                         </div>
@@ -61,10 +52,10 @@
                         <div class="form-group mb-1 ">
 
                             <label for="dob" class="form-label">{{__('forms.dob')}}</label>
-                            <input type="date" name="dob" id="dob" placeholder="" class="form-control @error('dob') is-invalid @enderror" wire:model="dob">
+                            <input type="date" name="dob" id="dob" placeholder="" class="form-control @error('dob') is-invalid @enderror" aria-required="true" @error('dob') aria-invalid="true" aria-describedby="dob-error" @enderror autocomplete="bday" wire:model.live="dob">
 
                             @error('dob')
-                            <span class="text-danger">{{__($message)}}</span>
+                            <span class="text-danger" id="dob-error" role="alert">{{__($message)}}</span>
                             @enderror
 
                         </div>
@@ -72,38 +63,38 @@
 
                         <div class="form-group mb-1">
 
-                            <label for="gender" class="form-label">{{__('forms.gender')}}</label>
+                            <span class="form-label d-block" id="gender-label">{{__('forms.gender')}}</span>
 
-                            <div class="d-flex">
+                            <div class="d-flex" role="radiogroup" aria-labelledby="gender-label">
                                 <span class="form-check me-3">
-                                    <label for="gender" class="form-check-label">{{__('forms.male')}}</label>
-                                    <input type="radio" name="gender" id="gender" class="form-check-input  @error('gender') is-invalid @enderror" wire:model="gender" value="ذكر">
+                                    <label for="gender-male" class="form-check-label">{{__('forms.male')}}</label>
+                                    <input type="radio" name="gender" id="gender-male" class="form-check-input  @error('gender') is-invalid @enderror" aria-required="true" @error('gender') aria-invalid="true" aria-describedby="gender-error" @enderror wire:model.live="gender" value="ذكر">
                                 </span>
 
                                 <span class="form-check">
-                                  <label for="gender" class="form-check-label">{{__('forms.female')}}</label>
-                                <input type="radio" name="gender" id="gender" class="form-check-input @error('gender') is-invalid @enderror" wire:model="gender" value="أتثى">
+                                  <label for="gender-female" class="form-check-label">{{__('forms.female')}}</label>
+                                <input type="radio" name="gender" id="gender-female" class="form-check-input @error('gender') is-invalid @enderror" aria-required="true" @error('gender') aria-invalid="true" aria-describedby="gender-error" @enderror wire:model.live="gender" value="أنثى">
                                 </span>
                             </div>
 
                             @error('gender')
-                            <span class="text-danger">{{__($message)}}</span>
+                            <span class="text-danger" id="gender-error" role="alert">{{__($message)}}</span>
                             @enderror
 
                         </div>
 
                         <div class="form-group mb-1">
                             <label for="cv">{{__('forms.cv')}}</label>
-                            <input type="file" name="cv" id="cv" class="form-control @error('cv') is-invalid @enderror" wire:model="cv">
+                            <input type="file" name="cv" id="cv" class="form-control @error('cv') is-invalid @enderror" aria-required="true" @error('cv') aria-invalid="true" aria-describedby="cv-error" @enderror wire:model="cv">
                             @error('cv')
-                            <span class="text-danger">{{__($message)}}</span>
+                            <span class="text-danger" id="cv-error" role="alert">{{__($message)}}</span>
                             @enderror
 
                         </div>
 
                         <span class="d-flex">
                             <button type="submit" class="btn btn-outline-primary w-100 my-3">{{__('forms.send')}}
-                            <div class="spinner-border text-primary" role="status" wire:loading wire:target="send"></div>
+                            <div class="spinner-border text-primary" aria-hidden="true" wire:loading wire:target="send"></div>
                             </button>
 
                         </span>

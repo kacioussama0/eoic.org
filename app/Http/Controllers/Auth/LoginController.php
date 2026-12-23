@@ -41,6 +41,6 @@ class LoginController extends Controller
 
     public function showLoginForm()
     {
-        return view('auth.login')->with('settings' , Setting::first());
+        return view('auth.login')->with('settings' , Setting::current());
     }
 }

@@ -2,6 +2,7 @@
 
 namespace App\Http\Livewire;
 
+use Illuminate\Support\Js;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -60,7 +61,12 @@ class Volunteer extends Component
         $this->time = '';
         $this->country = '';
 
-        session()->flash('message', 'تم إرسال الطلب بنجاح');
+        $this->js('Swal.fire('.Js::from([
+            'title' => '',
+            'text' => __('forms.request-sent'),
+            'icon' => 'success',
+            'confirmButtonColor' => '#2e3192',
+        ]).')');
 
     }
 

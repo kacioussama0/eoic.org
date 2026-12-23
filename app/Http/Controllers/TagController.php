@@ -9,10 +9,8 @@ class TagController extends Controller
 
     public function index()
     {
-        $tags = Tag::latest()->paginate(6);
-        $tagsEN = Tag::latest()->where('name_en' , '<>' , null)->paginate(6);
-        $tagsFR = Tag::latest()->where('name_fr' , '<>' , null)->paginate(6);
-        return view('admin.tags.index',compact('tags','tagsEN','tagsFR'));
+        $tags = Tag::latest()->paginate(15);
+        return view('admin.tags.index',compact('tags'));
     }
 
 

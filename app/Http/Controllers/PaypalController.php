@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Setting;
 use Illuminate\Http\Request;
-use Srmklive\PayPal\Services\ExpressCheckout;
+use App\Services\PayPalExpressCheckout;
 
 
 class PaypalController extends Controller
@@ -20,7 +20,7 @@ class PaypalController extends Controller
 
         $data['items'] = [
             [
-                'name' => Setting::first()->display_name(),
+                'name' => Setting::current()->display_name(),
                 'price' => $request -> price,
                 'description' => 'نْ تُبْدُوا الصَّدَقَاتِ فَنِعِمَّا هِيَ وَإِنْ تُخْفُوهَا وَتُؤْتُوهَا الْفُقَرَاءَ فَهُوَ خَيْرٌ لَكُمْ وَيُكَفِّرُ عَنْكُمْ مِنْ سَيِّئَاتِكُمْ وَاللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ',
             ]
@@ -33,7 +33,7 @@ class PaypalController extends Controller
         $data['total'] = $request -> price;
 
 
-        $provider = new ExpressCheckout;
+        $provider = new PayPalExpressCheckout;
 
         $response = $provider -> setExpressCheckout($data);
 
@@ -62,7 +62,7 @@ class PaypalController extends Controller
             $data['total'] = 100;
 
 
-        $provider = new ExpressCheckout;
+        $provider = new PayPalExpressCheckout;
 
         $response = $provider -> setExpressCheckout($data);
 
@@ -73,11 +73,11 @@ class PaypalController extends Controller
     }
 
     public function cancel() {
-        dd('your payment is canceled');
+        return redirect()->to(localized_url('donate'));
     }
 
     public function success(Request $request) {
-        $provider = new ExpressCheckout;
+        $provider = new PayPalExpressCheckout;
         $response = $provider -> getExpressCheckoutDetails($request -> token);
 
         if (in_array(strtoupper($response['ACK']), ['SUCCESS', 'SUCCESSWITHWARNING'])) {

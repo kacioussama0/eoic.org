@@ -17,10 +17,8 @@ class CardController extends Controller
 
     public function index()
     {
-        $cards = Card::latest()->paginate(5);
-        $cardsEN = Card::latest()->where('image_en','<>' , null)->paginate(5);
-        $cardsFR = Card::latest()->where('image_fr', '<>' , null)->paginate(5);
-        return view('admin.cards.index',compact('cards','cardsEN','cardsFR'));
+        $cards = Card::latest()->paginate(15);
+        return view('admin.cards.index',compact('cards'));
     }
 
     /**
@@ -210,24 +208,5 @@ class CardController extends Controller
             return redirect()->to('admin/cards')->with([
                 'success' => __('forms.deleted-success')
             ]);
-    }
-
-
-    public function cards() {
-
-        if(config('app.locale') == 'en') {
-            $cards = Card::where('is_published','1')->where('image_en','<>' , '')->latest()->get();
-
-        }
-        elseif(config('app.locale') == 'fr') {
-            $cards = Card::where('is_published','1')->where('image_fr','<>' , '')->latest()->get();
-
-        }else {
-            $cards = Card::where('is_published','1')->where('image','<>' , '')->latest()->get();
-
-        }
-
-
-        return view('cards',compact('cards'));
     }
 }

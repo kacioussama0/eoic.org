@@ -1,6 +1,6 @@
 @extends('admin.layouts.app')
 @section('title',__('forms.edit-membres'))
-@section('icon','bi bi-people-fill')
+@section('icon','ph:users-three-fill')
 
 
 @section('content')

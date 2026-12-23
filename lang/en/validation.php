@@ -169,6 +169,28 @@ return [
     |
     */
 
-    'attributes' => [],
+    'attributes' => [
+        'name' => 'name',
+        'email' => 'email',
+        'subject' => 'subject',
+        'message' => 'message',
+        'phone' => 'phone number',
+        'dob' => 'date of birth',
+        'gender' => 'gender',
+        'cv' => 'CV',
+        'domain' => 'area of volunteering',
+        'time' => 'volunteering time',
+        'country' => 'country',
+        'title' => 'title',
+        'content' => 'content',
+        'category' => 'category',
+        'image' => 'picture',
+        'thumbnail' => 'cover picture',
+        'book' => 'magazine file',
+        'password' => 'password',
+        'actual_password' => 'current password',
+        'new_password' => 'new password',
+        'url' => 'link',
+    ],
 
 ];

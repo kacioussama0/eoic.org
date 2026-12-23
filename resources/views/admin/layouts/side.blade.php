@@ -1,151 +1,50 @@
-<div id="sidebar" class="active">
-    <div class="sidebar-wrapper active border-end border-1 ">
-        <div class="sidebar-header">
-            <div class="d-flex justify-content-between">
-                <div class="logo">
+@php
+    $super = auth()->user()->type == 'super_admin';
+    $unread = auth()->user()->unreadNotifications->count();
 
-                    <a href=""> <img src="{{asset('assets/imgs/logo.svg')}}"  alt="Logo" class = "main-logo "></a>
-                </div>
-                <div class="toggler">
-                    <a href="#" class="sidebar-hide d-xl-none d-block"><i class="bi bi-x bi-middle"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="sidebar-menu">
-
-            <ul class="menu">
-                <li class="sidebar-title">{{__('forms.lists')}}</li>
-
-                <li
-                    class="sidebar-item {{request()->is('admin') ? "active" : '' }}">
-                    <a href="{{url('admin')}}" class='sidebar-link'>
-                        <i class="bi bi-speedometer2"></i>
-                        <span>{{__('forms.statistics')}}</span>
-                    </a>
-                </li>
-
-                <li
-                    class="sidebar-item {{request()->is('admin/profile*') ? "active" : '' }}">
-                    <a href="{{route('admin/profile')}}" class='sidebar-link'>
-                        <i class="bi bi-house-fill"></i>
-                        <span>{{__('forms.profile')}}</span>
-                    </a>
-                </li>
-                @if(auth()->user()->type == 'super_admin')
-                <li
-                    class="sidebar-item {{request()->is('admin/users*') ? "active" : '' }} ">
-                    <a href="{{route('users.index')}}" class="sidebar-link ">
-                        <i class="bi bi-people-fill"></i>
-                        <span>{{__('forms.members')}}</span>
-                    </a>
-                </li>
-                @endif
-                <li
-                    class="sidebar-item {{request()->is('admin/categories*') ? "active" : '' }}">
-                    <a href="{{route('categories.index')}}" class='sidebar-link '>
-                        <i class="bi bi-bookmarks"></i>
-                        <span>{{__('home.categories')}}</span>
-                    </a>
-                </li>
-
-                <li
-                    class="sidebar-item {{request()->is('admin/posts*') ? "active" : '' }}">
-                    <a href="{{route('posts.index')}}" class='sidebar-link '>
-                        <i class="bi bi-file-post"></i>
-                        <span>{{__('forms.articles')}}</span>
-                    </a>
-                </li>
-
-                <li
-                    class="sidebar-item {{request()->is('admin/tags*') ? "active" : '' }}">
-                    <a href="{{route('tags.index')}}" class='sidebar-link '>
-                        <i class="bi bi-tag"></i>
-                        <span>{{__('forms.tags')}}</span>
-                    </a>
-                </li>
-
-                <li
-                    class="sidebar-item {{request()->is('admin/news*') ? "active" : '' }}">
-                    <a href="{{route('news.index')}}" class='sidebar-link '>
-                        <i class="bi bi-info"></i>
-                        <span>{{__('forms.latest-news')}}</span>
-                    </a>
-                </li>
-
-
-{{--                <li--}}
-{{--                    class="sidebar-item {{request()->is('admin/projects*') ? "active" : '' }}">--}}
-{{--                    <a href="{{route('projects.index')}}" class='sidebar-link '>--}}
-{{--                        <i class="bi bi-cash"></i>--}}
-{{--                        <span>{{__('forms.projects')}}</span>--}}
-{{--                    </a>--}}
-{{--                </li>--}}
-
-                <li
-                    class="sidebar-item {{request()->is('admin/join-us*') ? "active" : '' }}">
-                    <a href="{{route('join-us.index')}}" class='sidebar-link '>
-                        <i class="bi bi-file-post"></i>
-                        <span>{{__('forms.list-of-requests')}}</span>
-                    </a>
-                </li>
-
-                <li
-                    class="sidebar-item {{request()->is('admin/messages*') ? "active" : '' }}">
-                    <a href="{{route('messages.index')}}" class='sidebar-link '>
-                        <i class="bi bi-file-post"></i>
-                        <span>{{__('forms.messages')}}</span>
-                        @if(count(auth()->user()->unreadNotifications))
-                        <span class="badge text-bg-danger rounded-pill display-6">
-                            {{count(auth()->user()->unreadNotifications)}}
-                        </span>
-                        @endif
-                    </a>
-                </li>
-
-                <li
-                    class="sidebar-item {{request()->is('admin/magazines') ? "active" : '' }}">
-                    <a href="{{route('magazines.index')}}" class='sidebar-link'>
-                        <i class="bi bi-book"></i>
-                        <span>{{__('forms.magazines')}}</span>
-                    </a>
-                </li>
-
-                <li
-                    class="sidebar-item {{request()->is('admin/videos') ? "active" : '' }}">
-                    <a href="{{route('videos.index')}}" class='sidebar-link'>
-                        <i class="bi bi-camera-video"></i>
-                        <span>{{__('forms.videos')}}</span>
-                    </a>
-                </li>
-
-                <li
-                    class="sidebar-item {{request()->is('admin/organization-members*') ? "active" : '' }}">
-                    <a href="{{route('organization-members.index')}}" class='sidebar-link '>
-                        <i class="bi bi-bookmarks"></i>
-                        <span>{{__('forms.office-members')}}</span>
-                    </a>
-                </li>
-
-                <li
-                    class="sidebar-item {{request()->is('admin/cards*') ? "active" : '' }}">
-                    <a href="{{route('cards.index')}}" class='sidebar-link '>
-                        <i class="bi bi-file-post"></i>
-                        <span>{{__('forms.cards')}}</span>
-                    </a>
-                </li>
-
-                @if(auth()->user()->type == 'super_admin')
-
-                <li
-                    class="sidebar-item {{request()->is('admin/settings*') ? "active" : '' }}">
-                    <a href="   {{route('settings.index')}}" class='sidebar-link '>
-                        <i class="bi bi-gear"></i>
-                        <span>{{__('forms.setting')}}</span>
-                    </a>
-                </li>
-            @endif
-
-            </ul>
-        </div>
-        <button class="sidebar-toggler btn x"><i data-feather="x"></i></button>
+    // Group => [label, address, icon, pattern of the pages it covers]
+    $groups = [
+        null => [
+            [__('forms.statistics'), url('admin'), 'gauge', 'admin'],
+        ],
+        __('admin.content') => [
+            [__('forms.articles'), route('posts.index'), 'article', 'admin/post*'],
+            [__('forms.magazines'), route('magazines.index'), 'book', 'admin/magazines*'],
+            [__('forms.videos'), route('videos.index'), 'video-camera', 'admin/videos*'],
+            [__('forms.latest-news'), route('news.index'), 'megaphone', 'admin/news*'],
+            [__('forms.cards'), route('cards.index'), 'cards', 'admin/cards*'],
+            [__('home.categories'), route('categories.index'), 'folder', 'admin/categories*'],
+            [__('forms.tags'), route('tags.index'), 'tag', 'admin/tags*'],
+        ],
+        __('admin.people') => array_filter([
+            [__('forms.messages'), route('messages.index'), 'envelope-simple-light', 'admin/messages*', $unread],
+            [__('forms.list-of-requests'), route('join-us.index'), 'user-plus', 'admin/join-us*'],
+            [__('forms.office-members'), route('organization-members.index'), 'identification-card', 'admin/organization-members*'],
+            $super ? [__('forms.members'), route('users.index'), 'users-three-fill', 'admin/users*'] : null,
+        ]),
+        __('admin.site') => array_filter([
+            $super ? [__('forms.setting'), route('settings.index'), 'gear', 'admin/settings*'] : null,
+            [__('forms.profile'), route('admin/profile'), 'user-circle', 'admin/profile*'],
+        ]),
+    ];
+@endphp
+<div class="offcanvas-xl offcanvas-start admin-side" tabindex="-1" id="sidebar" aria-label="{{__('admin.menu')}}">
+    <div class="admin-side__brand">
+        <img src="{{asset('assets/imgs/logo-white.svg')}}" alt="" width="48" height="49">
+        <span>{{$settings?->display_name()}}</span>
+        <button type="button" class="action d-xl-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="{{__('home.close')}}"><iconify-icon icon="ph:x"></iconify-icon></button>
     </div>
+    <nav aria-label="{{__('admin.menu')}}">
+        @foreach($groups as $group => $links)
+            @if($group)<h2>{{$group}}</h2>@endif
+            <ul>
+                @foreach($links as $item)
+                    <li><a href="{{$item[1]}}" @if(request()->is($item[3])) aria-current="page" @endif>
+                        <iconify-icon icon="ph:{{$item[2]}}"></iconify-icon><span>{{$item[0]}}</span>
+                        @if($item[4] ?? 0)<strong>{{$item[4]}}</strong>@endif
+                    </a></li>
+                @endforeach
+            </ul>
+        @endforeach
+    </nav>
+</div>

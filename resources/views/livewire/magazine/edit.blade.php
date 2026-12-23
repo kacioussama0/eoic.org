@@ -2,8 +2,6 @@
 <div class="card">
     <div class="card-body">
 
-        <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-
         <div>
             @if (session()->has('message'))
                 <div class="alert alert-success">
@@ -12,7 +10,7 @@
             @endif
         </div>
 
-        <form wire:submit.prevent="create" >
+        <form wire:submit="create" >
 
             @csrf
 
@@ -26,7 +24,7 @@
 
                 <div class="form-group  mb-3">
                     <label for="title" class="form-label">{{__('forms.title-in-ar')}}</label>
-                    <input type="text" id="title" class="form-control @error('title') is-invalid @enderror" wire:model="title">
+                    <input type="text" id="title" class="form-control @error('title') is-invalid @enderror" wire:model.live="title">
                     @error('title')
                     <span class="text-danger">{{__($message)}}</span>
                     @enderror
@@ -57,13 +55,13 @@
 
                 <div class="form-check form-switch mb-3">
                     <label for="is_published">{{__('forms.share')}}</label>
-                    <input class="form-check-input" type="checkbox" name="is_published" id="is_published"  wire:model="is_published" value="1">
+                    <input class="form-check-input" type="checkbox" name="is_published" id="is_published"  wire:model.live="is_published" value="1">
                 </div>
 
 
                 <div class="form-group  mb-3">
                     <label for="title" class="form-label">{{__('forms.title-in-en')}}</label>
-                    <input type="text" id="title_en" class="form-control @error('title_en') is-invalid @enderror" wire:model="title_en">
+                    <input type="text" id="title_en" class="form-control @error('title_en') is-invalid @enderror" wire:model.live="title_en">
                     @error('title_en')
                     <span class="text-danger">{{__($message)}}</span>
                     @enderror
@@ -92,7 +90,7 @@
 
                 <div class="form-group  mb-3">
                     <label for="title" class="form-label"> {{__('forms.title-in-fr')}}</label>
-                    <input type="text" id="title_fr" class="form-control @error('title_fr') is-invalid @enderror" wire:model="title_fr">
+                    <input type="text" id="title_fr" class="form-control @error('title_fr') is-invalid @enderror" wire:model.live="title_fr">
                     @error('title_fr')
                     <span class="text-danger">{{__($message)}}</span>
                     @enderror
@@ -134,7 +132,5 @@
     </div>
 
     </form>
-
-    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
 </div>

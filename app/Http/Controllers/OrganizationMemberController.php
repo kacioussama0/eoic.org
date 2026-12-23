@@ -16,7 +16,7 @@ class OrganizationMemberController extends Controller
      */
     public function index()
     {
-        $users = OrganizationMember::paginate(5);
+        $users = OrganizationMember::paginate(15);
         return view('admin.join-users.index',compact('users'));
     }
 

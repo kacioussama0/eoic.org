@@ -1,111 +1,40 @@
 @extends('admin.layouts.app')
 @section('title',__('forms.statistics'))
-@section('icon','bi bi-speedometer2')
-
-
 
 @section('content')
 
-  <div class="row text-center">
+    @php
+        $totals = [
+            [__('forms.articles'), $posts, route('posts.index'), 'article'],
+            [__('forms.magazines'), $magazines, route('magazines.index'), 'book'],
+            [__('forms.videos'), $videos, route('videos.index'), 'video-camera'],
+            [__('forms.messages'), $messages, route('messages.index'), 'envelope-simple-light'],
+            [__('home.categories'), $categories, route('categories.index'), 'folder'],
+            [__('forms.tags'), $tags, route('tags.index'), 'tag'],
+            [__('forms.latest-news'), $latest_news, route('news.index'), 'megaphone'],
+            [__('forms.projects'), $projects, route('projects.index'), 'money'],
+        ];
 
+        if(auth()->user()->type == 'super_admin')
+            $totals[] = [__('forms.members'), $users, route('users.index'), 'users-three-fill'];
+    @endphp
 
+    <section aria-labelledby="add-title">
+        <h2 class="admin-heading" id="add-title">{{__('admin.add')}}</h2>
+        <div class="admin-toolbar">
+            <a href="{{route('posts.create')}}" class="btn btn-primary"><iconify-icon icon="ph:plus"></iconify-icon> {{__('forms.add-articles')}}</a>
+            <a href="{{route('magazines.create')}}" class="btn btn-outline-primary"><iconify-icon icon="ph:plus"></iconify-icon> {{__('forms.add-magazines')}}</a>
+            <a href="{{route('videos.create')}}" class="btn btn-outline-primary"><iconify-icon icon="ph:plus"></iconify-icon> {{__('forms.add-video')}}</a>
+        </div>
+    </section>
 
-      <div class="col-md-3">
-          <div class="card  bg-primary text-light">
-              <h3 class="card-header">
-                  <a href="{{route('tags.index')}}" class="text-light">{{__('forms.tags')}}</a>
-              </h3>
-              <div class="card-body">
-                  <h3 class="display-1">{{count($tags)}}</h3>
-              </div>
-          </div>
-      </div>
-
-      <div class="col-md-3">
-          <div class="card  bg-secondary text-light">
-              <h3 class="card-header">
-                  <a href="{{route('posts.index')}}" class="text-light">{{__('forms.articles')}}</a>
-              </h3>
-              <div class="card-body">
-                  <h3 class="display-1">{{count($posts)}}
-                  </h3>
-              </div>
-          </div>
-      </div>
-
-      <div class="col-md-3">
-          <div class="card  bg-primary text-light">
-              <h3 class="card-header">
-                  <a href="{{route('categories.index')}}" class="text-light">{{__('home.categories')}}</a>
-              </h3>
-              <div class="card-body">
-                  <h3 class="display-1">{{count($categories)}}</h3>
-              </div>
-          </div>
-      </div>
-
-      <div class="col-md-3">
-          <div class="card  bg-secondary  text-light">
-              <h3 class="card-header">
-                  <a href="{{route('news.index')}}" class="text-light">{{__('forms.latest-news')}}</a>
-              </h3>
-              <div class="card-body">
-                  <h3 class="display-1">{{count($latest_news)}}</h3>
-              </div>
-          </div>
-      </div>
-
-
-      <div class="col-md-3">
-          <div class="card  text-bg-primary text-light">
-              <h3 class="card-header">
-                  <a href="{{route('messages.index')}}" class="text-light">{{__('forms.messages')}}</a>
-              </h3>
-              <div class="card-body">
-                  <h3 class="display-1">{{count($messages)}}</h3>
-              </div>
-          </div>
-      </div>
-      @if(auth()->user()->type == 'super_admin')
-
-      <div class="col-md-3">
-          <div class="card  text-bg-secondary   text-light">
-              <h3 class="card-header"><a href="{{route('users.index')}}" class="text-light">{{__('forms.members')}}</a></h3>
-              <div class="card-body">
-                  <h3 class="display-1">{{count($users)}}</h3>
-              </div>
-          </div>
-      </div>
-    @endif
-      <div class="col-md-3">
-          <div class="card text-bg-primary  text-light">
-              <h3 class="card-header"><a href="{{route('projects.index')}}" class="text-light">{{__('forms.projects')}}</a></h3>
-              <div class="card-body">
-                  <h3 class="display-1">{{count($projects)}}</h3>
-              </div>
-          </div>
-      </div>
-
-
-      <div class="col-md-3">
-          <div class="card text-bg-secondary  text-light">
-              <h3 class="card-header"><a href="{{route('magazines.index')}}" class="text-light">{{__('forms.magazines')}}</a></h3>
-              <div class="card-body">
-                  <h3 class="display-1">{{count($magazines)}}</h3>
-              </div>
-          </div>
-      </div>
-
-
-      <div class="col-md-3">
-          <div class="card text-bg-primary  text-light">
-              <h3 class="card-header"><a href="{{route('videos.index')}}" class="text-light">{{__('forms.videos')}}</a></h3>
-              <div class="card-body">
-                  <h3 class="display-1">{{count($videos)}}</h3>
-              </div>
-          </div>
-      </div>
-
-  </div>
+    <section aria-labelledby="overview-title">
+        <h2 class="admin-heading" id="overview-title">{{__('admin.overview')}}</h2>
+        <ul class="totals">
+            @foreach($totals as [$name, $total, $link, $icon])
+                <li><a href="{{$link}}"><iconify-icon icon="ph:{{$icon}}"></iconify-icon><span>{{$name}}</span><strong>{{$total}}</strong></a></li>
+            @endforeach
+        </ul>
+    </section>
 
 @endsection

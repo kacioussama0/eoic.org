@@ -1,0 +1,32 @@
+<?php
+
+// Texts of the reading aids and for screen readers.
+return [
+    'skip' => 'Aller au contenu',
+    'title' => 'Accessibilité',
+    'listen' => 'Écouter l’article',
+    'listen_page' => 'Écouter cette page',
+    'listening' => 'Lecture à voix haute',
+    'play' => 'Reprendre la lecture',
+    'pause' => 'Pause',
+    'stop' => 'Arrêter',
+    'voice' => 'Voix',
+    'speed' => 'Vitesse',
+    'end' => 'Lecture terminée',
+    'no_voice' => 'Cet appareil n’a pas de voix pour cette langue. Vous pouvez en ajouter une dans ses réglages, à la rubrique synthèse vocale.',
+    'silent' => 'Ce navigateur ne peut pas lire cette langue à voix haute sur votre appareil. Essayez un autre navigateur, comme Safari ou Edge.',
+    'size' => 'Taille du texte',
+    'contrast' => 'Contraste élevé',
+    'contrast_about' => 'Texte plus foncé et bordures plus nettes',
+    'links' => 'Souligner les liens',
+    'links_about' => 'Plus faciles à distinguer du texte',
+    'spacing' => 'Plus d’espace entre les lignes',
+    'spacing_about' => 'Facilite la lecture des longs textes',
+    'still' => 'Arrêter les animations',
+    'still_about' => 'Ni animation ni défilement automatique',
+    'reset' => 'Tout réinitialiser',
+    'new_tab' => 's’ouvre dans un nouvel onglet',
+    'found' => 'Résultats : :count',
+    'articles' => 'Articles',
+    'required' => 'Tous les champs sont obligatoires.',
+];

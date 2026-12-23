@@ -15,26 +15,6 @@ use Intervention\Image\Image;
 class PostController extends Controller
 {
 
-    public function slug($string, $separator = '-') {
-
-        if (is_null($string)) {
-            return "";
-        }
-
-        $string = trim($string);
-
-        $string = mb_strtolower($string, "UTF-8");;
-
-        $string = preg_replace("/[^a-z0-9_\sءاأإآؤئبتثجحخدذرزسشصضطظعغفقكلمنهويةى]#u/", "", $string);
-
-        $string = preg_replace("/[\s-]+/", " ", $string);
-
-        $string = preg_replace("/[\s_]/", $separator, $string);
-
-        return $string;
-    }
-
-
     public function __construct() {
         $this -> middleware('auth');
     }
@@ -42,7 +22,7 @@ class PostController extends Controller
 
     public function index()
     {
-        $posts = Post::latest()->paginate(12);
+        $posts = Post::with('category')->latest()->paginate(15);
 
 
         return view('admin.posts.index',compact('posts'));
@@ -70,6 +50,16 @@ class PostController extends Controller
         $request->validate([
 
             'title' => 'required|min:5|max:255|unique:posts',
+            'title_en' => 'nullable|string|max:255',
+            'title_fr' => 'nullable|string|max:255',
+            'slug_en' => 'nullable|string|max:255',
+            'slug_fr' => 'nullable|string|max:255',
+            'tags' => 'nullable|array',
+            'tags.*' => 'integer|exists:tags,id',
+            'new_tags' => 'nullable|array|max:20',
+            'new_tags.*.name' => 'required|string|min:2|max:50',
+            'new_tags.*.name_en' => 'nullable|string|max:50',
+            'new_tags.*.name_fr' => 'nullable|string|max:50',
             'category' => 'required',
             'content' => 'required|min:20',
 
@@ -118,9 +108,9 @@ class PostController extends Controller
             'title' => $request->title,
             'title_fr' => $request->title_fr,
             'title_en' => $request->title_en,
-            'slug' => Str::words($this->slug($request->title,'-'),5),
-            'slug_en' => Str::words(Str::slug($request->title_en,'-'),5),
-            'slug_fr' => Str::words(Str::slug($request->title_fr,'-'),5),
+            'slug' => short_slug($request->title,'ar'),
+            'slug_en' => short_slug($request->slug_en ?: $request->title_en,'en'),
+            'slug_fr' => short_slug($request->slug_fr ?: $request->title_fr,'fr'),
             'category_id' => $request->category,
             'content' => $request['content'],
             'content_fr' => $request['content_fr'],
@@ -138,7 +128,7 @@ class PostController extends Controller
 
         // Start Attach Tags To Post
 
-        $post -> tags()->attach($request->tags);
+        $post -> tags()->attach($this->tagIds($request));
 
         // End Attach Tags To Post
 
@@ -171,6 +161,16 @@ class PostController extends Controller
         $request->validate([
 
             'title' => 'required|min:5|max:255|unique:posts,title,' . $post->id,
+            'title_en' => 'nullable|string|max:255',
+            'title_fr' => 'nullable|string|max:255',
+            'slug_en' => 'nullable|string|max:255',
+            'slug_fr' => 'nullable|string|max:255',
+            'tags' => 'nullable|array',
+            'tags.*' => 'integer|exists:tags,id',
+            'new_tags' => 'nullable|array|max:20',
+            'new_tags.*.name' => 'required|string|min:2|max:50',
+            'new_tags.*.name_en' => 'nullable|string|max:50',
+            'new_tags.*.name_fr' => 'nullable|string|max:50',
             'category' => 'required',
             'content' => 'required|min:20',
 
@@ -242,9 +242,10 @@ class PostController extends Controller
             'title' => $request->title,
             'title_fr' => $request->title_fr,
             'title_en' => $request->title_en,
-            'slug' => Str::words($this->slug($request->title,'-'),5),
-            'slug_en' => Str::words($this->slug($request->title_en,'-'),5),
-            'slug_fr' => Str::words($this->slug($request->title_fr,'-'),5),
+            // Existing slugs are kept unless staff change them: old links to the article are recognised by them.
+            'slug' => $post->slug ?: short_slug($request->title,'ar'),
+            'slug_en' => $this->slug($request->slug_en, $post->slug_en, $request->title_en, 'en'),
+            'slug_fr' => $this->slug($request->slug_fr, $post->slug_fr, $request->title_fr, 'fr'),
             'category_id' => $request->category,
             'content' => $request['content'],
             'content_fr' => $request['content_fr'],
@@ -260,7 +261,7 @@ class PostController extends Controller
         // End Update Post To Database
 
 
-        $post -> tags()->sync($request->tags);
+        $post -> tags()->sync($this->tagIds($request));
 
 
 
@@ -274,10 +275,26 @@ class PostController extends Controller
 
 
 
+    /** The chosen tags, plus new ones typed in the article form. */
+    private function tagIds(Request $request): array
+    {
+        $new = collect($request->new_tags)->map(fn ($tag) => Tag::firstOrCreate(
+            ['name' => clean_text($tag['name'])],
+            ['name_en' => $tag['name_en'] ?? null, 'name_fr' => $tag['name_fr'] ?? null],
+        )->id);
+
+        return collect($request->tags)->map(fn ($id) => (int) $id)->concat($new)->unique()->values()->all();
+    }
+
+    private function slug(?string $typed, ?string $stored, ?string $title, string $locale): string
+    {
+        return filled($stored) && in_array(trim((string) $typed), ['', trim($stored)], true) ? $stored : short_slug($typed ?: $title, $locale);
+    }
+
     public function junk()
     {
 
-        $trashedPosts = Post::onlyTrashed()->paginate(6);
+        $trashedPosts = Post::onlyTrashed()->with('category')->latest('deleted_at')->paginate(15);
         return view('admin.posts.trashed',compact('trashedPosts'));
     }
 
@@ -334,6 +351,12 @@ class PostController extends Controller
     public function uploadImage(Request $request) {
 
         if($request -> hasFile('upload')) {
+            // The editor shows this message to staff.
+            $check = validator($request->only('upload'), ['upload' => 'image|mimes:jpg,jpeg,png,gif,webp|max:10240']);
+            if($check->fails()) {
+                return response()->json(['uploaded' => 0, 'error' => ['message' => $check->errors()->first()]]);
+            }
+
             $image = $request->file('upload')->store('posts/images','public');
             return response()->json(['filename' => $image , 'uploaded' => 1 , 'url' => asset('storage/' . $image)]);
         }
@@ -346,7 +369,7 @@ class PostController extends Controller
 
 
 
-        $posts = Post::where('title','like','%' . $request->title . '%')->paginate(12);
+        $posts = Post::with('category')->whereAny(['title','title_en','title_fr'],'like','%' . addcslashes((string) $request->title,'%_\\') . '%')->latest()->paginate(15)->withQueryString();
 
         return view('admin.posts.index',compact('posts'));
 

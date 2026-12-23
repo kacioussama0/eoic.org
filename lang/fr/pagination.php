@@ -13,7 +13,9 @@ return [
     |
     */
 
-    'previous' => '&laquo; Previous',
-    'next' => 'Next &raquo;',
-
+    'previous' => 'Précédent',
+    'next' => 'Suivant',
+    'pages' => 'Pages',
+    'page' => 'Page :page',
+    'range' => ':first–:last sur :total',
 ];

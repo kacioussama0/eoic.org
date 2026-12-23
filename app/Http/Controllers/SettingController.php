@@ -16,7 +16,7 @@ class SettingController extends Controller
     public function index()
     {
         if(auth()->user()->type == 'super_admin') {
-            $settings = Setting::first();
+            $settings = Setting::current();
             return view('admin.settings.index',compact('settings'));
         }
         return abort(404);

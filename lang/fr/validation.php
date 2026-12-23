@@ -1,93 +1,155 @@
 <?php
 
-return array(
+return [
+    'accepted' => 'Le champ :attribute doit être accepté.',
+    'accepted_if' => 'Le champ :attribute doit être accepté quand :other vaut :value.',
+    'active_url' => 'Le champ :attribute n\'est pas une URL valide.',
+    'after' => 'Le champ :attribute doit être une date postérieure au :date.',
+    'after_or_equal' => 'Le champ :attribute doit être une date postérieure ou égale au :date.',
+    'alpha' => 'Le champ :attribute ne peut contenir que des lettres.',
+    'alpha_dash' => 'Le champ :attribute ne peut contenir que des lettres, des chiffres et des tirets.',
+    'alpha_num' => 'Le champ :attribute ne peut contenir que des lettres et des chiffres.',
+    'array' => 'Le champ :attribute doit être une liste.',
+    'before' => 'Le champ :attribute doit être une date antérieure au :date.',
+    'before_or_equal' => 'Le champ :attribute doit être une date antérieure ou égale au :date.',
+    'between' => [
+        'array' => 'Le champ :attribute doit contenir entre :min et :max éléments.',
+        'file' => 'Le fichier :attribute doit peser entre :min et :max kilo-octets.',
+        'numeric' => 'Le champ :attribute doit être compris entre :min et :max.',
+        'string' => 'Le champ :attribute doit contenir entre :min et :max caractères.',
+    ],
+    'boolean' => 'Le champ :attribute doit être vrai ou faux.',
+    'confirmed' => 'La confirmation du champ :attribute ne correspond pas.',
+    'current_password' => 'Le mot de passe est incorrect.',
+    'date' => 'Le champ :attribute n\'est pas une date valide.',
+    'date_equals' => 'Le champ :attribute doit être une date égale au :date.',
+    'date_format' => 'Le champ :attribute ne correspond pas au format :format.',
+    'declined' => 'Le champ :attribute doit être refusé.',
+    'declined_if' => 'Le champ :attribute doit être refusé quand :other vaut :value.',
+    'different' => 'Les champs :attribute et :other doivent être différents.',
+    'digits' => 'Le champ :attribute doit contenir :digits chiffres.',
+    'digits_between' => 'Le champ :attribute doit contenir entre :min et :max chiffres.',
+    'dimensions' => 'Les dimensions de l\'image :attribute ne conviennent pas.',
+    'distinct' => 'Le champ :attribute contient une valeur en double.',
+    'doesnt_end_with' => 'Le champ :attribute ne doit pas se terminer par : :values.',
+    'doesnt_start_with' => 'Le champ :attribute ne doit pas commencer par : :values.',
+    'email' => 'Le champ :attribute doit être une adresse e-mail valide.',
+    'ends_with' => 'Le champ :attribute doit se terminer par : :values.',
+    'enum' => 'Le champ :attribute sélectionné est invalide.',
+    'exists' => 'Le champ :attribute sélectionné est invalide.',
+    'file' => 'Le champ :attribute doit être un fichier.',
+    'filled' => 'Le champ :attribute doit avoir une valeur.',
+    'gt' => [
+        'array' => 'Le champ :attribute doit contenir plus de :value éléments.',
+        'file' => 'Le fichier :attribute doit peser plus de :value kilo-octets.',
+        'numeric' => 'Le champ :attribute doit être supérieur à :value.',
+        'string' => 'Le champ :attribute doit contenir plus de :value caractères.',
+    ],
+    'gte' => [
+        'array' => 'Le champ :attribute doit contenir au moins :value éléments.',
+        'file' => 'Le fichier :attribute doit peser au moins :value kilo-octets.',
+        'numeric' => 'Le champ :attribute doit être supérieur ou égal à :value.',
+        'string' => 'Le champ :attribute doit contenir au moins :value caractères.',
+    ],
+    'image' => 'Le champ :attribute doit être une image.',
+    'in_array' => 'Le champ :attribute n\'existe pas dans :other.',
+    'integer' => 'Le champ :attribute doit être un nombre entier.',
+    'ip' => 'Le champ :attribute doit être une adresse IP valide.',
+    'ipv4' => 'Le champ :attribute doit être une adresse IPv4 valide.',
+    'ipv6' => 'Le champ :attribute doit être une adresse IPv6 valide.',
+    'json' => 'Le champ :attribute doit être un texte JSON valide.',
+    'lt' => [
+        'array' => 'Le champ :attribute doit contenir moins de :value éléments.',
+        'file' => 'Le fichier :attribute doit peser moins de :value kilo-octets.',
+        'numeric' => 'Le champ :attribute doit être inférieur à :value.',
+        'string' => 'Le champ :attribute doit contenir moins de :value caractères.',
+    ],
+    'lte' => [
+        'array' => 'Le champ :attribute ne doit pas contenir plus de :value éléments.',
+        'file' => 'Le fichier :attribute ne doit pas peser plus de :value kilo-octets.',
+        'numeric' => 'Le champ :attribute doit être inférieur ou égal à :value.',
+        'string' => 'Le champ :attribute ne doit pas dépasser :value caractères.',
+    ],
+    'mac_address' => 'Le champ :attribute doit être une adresse MAC valide.',
+    'max' => [
+        'array' => 'Le champ :attribute ne doit pas contenir plus de :max éléments.',
+        'file' => 'Le fichier :attribute ne doit pas peser plus de :max kilo-octets.',
+        'numeric' => 'Le champ :attribute ne doit pas être supérieur à :max.',
+        'string' => 'Le champ :attribute ne doit pas dépasser :max caractères.',
+    ],
+    'mimes' => 'Le champ :attribute doit être un fichier de type : :values.',
+    'mimetypes' => 'Le champ :attribute doit être un fichier de type : :values.',
+    'min' => [
+        'array' => 'Le champ :attribute doit contenir au moins :min éléments.',
+        'file' => 'Le fichier :attribute doit peser au moins :min kilo-octets.',
+        'numeric' => 'Le champ :attribute doit être au moins égal à :min.',
+        'string' => 'Le champ :attribute doit contenir au moins :min caractères.',
+    ],
+    'multiple_of' => 'Le champ :attribute doit être un multiple de :value.',
+    'not_in' => 'Le champ :attribute sélectionné est invalide.',
+    'not_regex' => 'Le format du champ :attribute est invalide.',
+    'numeric' => 'Le champ :attribute doit être un nombre.',
+    'password' => [
+        'letters' => 'Le champ :attribute doit contenir au moins une lettre.',
+        'mixed' => 'Le champ :attribute doit contenir au moins une majuscule et une minuscule.',
+        'numbers' => 'Le champ :attribute doit contenir au moins un chiffre.',
+        'symbols' => 'Le champ :attribute doit contenir au moins un symbole.',
+        'uncompromised' => 'Ce :attribute figure dans une fuite de données. Choisissez-en un autre.',
+    ],
+    'present' => 'Le champ :attribute doit être présent.',
+    'prohibited' => 'Le champ :attribute est interdit.',
+    'prohibited_if' => 'Le champ :attribute est interdit quand :other vaut :value.',
+    'prohibited_unless' => 'Le champ :attribute est interdit sauf si :other vaut :values.',
+    'prohibits' => 'Le champ :attribute empêche la présence de :other.',
+    'regex' => 'Le format du champ :attribute est invalide.',
+    'required' => 'Le champ :attribute est obligatoire.',
+    'required_array_keys' => 'Le champ :attribute doit contenir : :values.',
+    'required_if' => 'Le champ :attribute est obligatoire quand :other vaut :value.',
+    'required_unless' => 'Le champ :attribute est obligatoire sauf si :other vaut :values.',
+    'required_with' => 'Le champ :attribute est obligatoire quand :values est présent.',
+    'required_with_all' => 'Le champ :attribute est obligatoire quand :values sont présents.',
+    'required_without' => 'Le champ :attribute est obligatoire quand :values n\'est pas présent.',
+    'required_without_all' => 'Le champ :attribute est obligatoire quand aucun de :values n\'est présent.',
+    'same' => 'Les champs :attribute et :other doivent être identiques.',
+    'size' => [
+        'array' => 'Le champ :attribute doit contenir :size éléments.',
+        'file' => 'Le fichier :attribute doit peser :size kilo-octets.',
+        'numeric' => 'Le champ :attribute doit être égal à :size.',
+        'string' => 'Le champ :attribute doit contenir :size caractères.',
+    ],
+    'starts_with' => 'Le champ :attribute doit commencer par : :values.',
+    'string' => 'Le champ :attribute doit être un texte.',
+    'timezone' => 'Le champ :attribute doit être un fuseau horaire valide.',
+    'unique' => 'Cette valeur du champ :attribute est déjà utilisée.',
+    'uploaded' => 'Le fichier :attribute n\'a pas pu être envoyé.',
+    'url' => 'Le champ :attribute doit être une URL valide.',
+    'uuid' => 'Le champ :attribute doit être un UUID valide.',
+    'max_digits' => 'Le champ :attribute ne doit pas contenir plus de :max chiffres.',
+    'min_digits' => 'Le champ :attribute doit contenir au moins :min chiffres.',
+    'required_if_accepted' => 'Le champ :attribute est obligatoire quand :other est accepté.',
+    'in' => 'Le champ :attribute sélectionné est invalide.',
 
-    /*
-    |--------------------------------------------------------------------------
-    | Validation Language Lines
-    |--------------------------------------------------------------------------
-    |
-    | The following language lines contain the default error messages used by
-    | the validator class. Some of these rules have multiple versions such
-    | such as the size rules. Feel free to tweak each of these messages.
-    |
-    */
-
-    "accepted"         => "Le champ :attribute doit être accepté.",
-    "active_url"       => "Le champ :attribute n'est pas une URL valide.",
-    "after"            => "Le champ :attribute doit être une date postérieure au :date.",
-    "alpha"            => "Le champ :attribute doit seulement contenir des lettres.",
-    "alpha_dash"       => "Le champ :attribute doit seulement contenir des lettres, des chiffres et des tirets.",
-    "alpha_num"        => "Le champ :attribute doit seulement contenir des chiffres et des lettres.",
-    "before"           => "Le champ :attribute doit être une date antérieure au :date.",
-    "between"          => array(
-        "numeric" => "La valeur de :attribute doit être comprise entre :min et :max.",
-        "file"    => "Le fichier :attribute doit avoir une taille entre :min et :max kilobytes.",
-        "string"  => "Le texte :attribute doit avoir entre :min et :max caractères.",
-    ),
-    "confirmed"        => "Le champ de confirmation :attribute ne correspond pas.",
-    "date"             => "Le champ :attribute n'est pas une date valide.",
-    "date_format"      => "Le champ :attribute ne correspond pas au format :format.",
-    "different"        => "Les champs :attribute et :other doivent être différents.",
-    "digits"           => "Le champ :attribute doit avoir :digits chiffres.",
-    "digits_between"   => "Le champ :attribute doit avoir entre :min and :max chiffres.",
-    "email"            => "Le format du champ :attribute est invalide.",
-    "exists"           => "Le champ :attribute sélectionné est invalide.",
-    "image"            => "Le champ :attribute doit être une image.",
-    "in"               => "Le champ :attribute est invalide.",
-    "integer"          => "Le champ :attribute doit être un entier.",
-    "ip"               => "Le champ :attribute doit être une adresse IP valide.",
-    "max"              => array(
-        "numeric" => "La valeur de :attribute ne peut être supérieure à :max.",
-        "file"    => "Le fichier :attribute ne peut être plus gros que :max kilobytes.",
-        "string"  => "Le texte de :attribute ne peut contenir plus de :max caractères.",
-    ),
-    "mimes"            => "Le champ :attribute doit être un fichier de type : :values.",
-    "min"              => array(
-        "numeric" => "La valeur de :attribute doit être inférieure à :min.",
-        "file"    => "Le fichier :attribute doit être plus que gros que :min kilobytes.",
-        "string"  => "Le texte :attribute doit contenir au moins :min caractères.",
-    ),
-    "not_in"           => "Le champ :attribute sélectionné n'est pas valide.",
-    "numeric"          => "Le champ :attribute doit contenir un nombre.",
-    "regex"            => "Le format du champ :attribute est invalide.",
-    "required"         => "Le champ :attribute est obligatoire.",
-    "required_if"      => "Le champ :attribute est obligatoire quand la valeur de :other est :value.",
-    "required_with"    => "Le champ :attribute est obligatoire quand :values est présent.",
-    "required_without" => "Le champ :attribute est obligatoire quand :values n'est pas présent.",
-    "same"             => "Les champs :attribute et :other doivent être identiques.",
-    "size"             => array(
-        "numeric" => "La taille de la valeur de :attribute doit être :size.",
-        "file"    => "La taille du fichier de :attribute doit être de :size kilobytes.",
-        "string"  => "Le texte de :attribute doit contenir :size caractères.",
-    ),
-    "unique"           => "La valeur du champ :attribute est déjà utilisée.",
-    "url"              => "Le format de l'URL de :attribute n'est pas valide.",
-
-    /*
-    |--------------------------------------------------------------------------
-    | Custom Validation Language Lines
-    |--------------------------------------------------------------------------
-    |
-    | Here you may specify custom validation messages for attributes using the
-    | convention "attribute.rule" to name the lines. This makes it quick to
-    | specify a specific custom language line for a given attribute rule.
-    |
-    */
-
-    'custom' => array(),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Custom Validation Attributes
-    |--------------------------------------------------------------------------
-    |
-    | The following language lines are used to swap attribute place-holders
-    | with something more reader friendly such as E-Mail Address instead
-    | of "email". This simply helps us make messages a little cleaner.
-    |
-    */
-
-    'attributes' => array(),
-
-);
+    'attributes' => [
+        'name' => 'nom',
+        'email' => 'e-mail',
+        'subject' => 'sujet',
+        'message' => 'message',
+        'phone' => 'numéro de téléphone',
+        'dob' => 'date de naissance',
+        'gender' => 'sexe',
+        'cv' => 'CV',
+        'domain' => 'domaine de bénévolat',
+        'time' => 'disponibilités',
+        'country' => 'pays',
+        'title' => 'titre',
+        'content' => 'contenu',
+        'category' => 'catégorie',
+        'image' => 'photo',
+        'thumbnail' => 'image de couverture',
+        'book' => 'fichier du magazine',
+        'password' => 'mot de passe',
+        'actual_password' => 'mot de passe actuel',
+        'new_password' => 'nouveau mot de passe',
+        'url' => 'lien',
+    ],
+];

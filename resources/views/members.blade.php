@@ -1,5 +1,5 @@
 @extends('blog-layout.app')
-@section('title','المجلات')
+@section('title',__('home.organisation-members'))
 @section('style')
 
     <link rel="stylesheet" href="{{asset('assets/css/fullpage.min.css')}}" />
@@ -48,8 +48,8 @@
     <div id="fullpage" class="">
         <div class="section " id="section0" >
             <div class="d-flex text-center justify-content-center align-items-center flex-column">
-                <i class="fa-light fa-users mb-5" style="font-size: 80px"></i>
-                <h1 class="text-uppercase text-white">{{__('أعضاء المكتب التنفيذي')}}</h1>
+                <iconify-icon icon="ph:users-three-light" class="mb-5" style="font-size: 80px"></iconify-icon>
+                <h1 class="text-uppercase text-white">{{__('home.organisation-members')}}</h1>
             </div>
 
         </div>
@@ -57,7 +57,7 @@
         @foreach($members as  $key => $member )
 
 
-            <div class="section container imgs position-relative" id="section{{$key}}" style="background-image: url('{{asset('storage/' . $member -> avatar )}}')">
+            <div class="section container imgs position-relative" id="section{{$key}}" style="background-image: url('{{photo_url($member->avatar)}}')">
                 <div class="intro position-absolute start-50 bottom-0 translate-middle">
 
                     <div>
@@ -85,7 +85,7 @@
 
     <script type="text/javascript">
         var myFullpage = new fullpage('#fullpage', {
-            sectionsColor: ['#148287', '#F6CA6D','#148287', '#F6CA6D','#148287', '#F6CA6D'],
+            sectionsColor: ['#2e3192', '#ffcc00','#2e3192', '#ffcc00','#2e3192', '#ffcc00'],
             anchors: ['firstPage', 'secondPage', '3rdPage', '4thpage', 'lastPage'],
             menu: '#menu',
 

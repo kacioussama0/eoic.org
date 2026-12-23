@@ -1,14 +1,7 @@
 @extends('blog-layout.app')
-@section('title','من نحن')
+@section('title',__('home.who-we-are'))
 
 <style>
-
-    .avatar {
-        height: 400px;
-        background-size: cover;
-        background-repeat: no-repeat;
-        background-position: top center;
-    }
 
     .fi:not(header .fi) {
         width: 100% !important;
@@ -27,10 +20,11 @@
 
 @section('content')
 
+    <x-page-header :title="__('home.who-we-are')"/>
+
     <div class="container py-5">
 
-        <h3 class="mb-5"><img src="{{asset('assets/imgs/zellig.svg')}}" style="width: 30px" alt="" class="me-2">{{__('home.who-we-are')}}</h3>
-
+        
 
 
         <div class="accordion" id="accordionExample">
@@ -42,7 +36,7 @@
                 </h2>
                 <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
                     <div class="accordion-body">
-                        <h1 class="display-5 text-center">{{$settings -> display_name()}}</h1>
+                        <p class="display-5 text-center mb-0">{{$settings -> display_name()}}</p>
                     </div>
                 </div>
             </div>
@@ -54,7 +48,7 @@
                 </h2>
                 <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
                     <div class="accordion-body">
-                        <h2 class="display-6">{{$settings->slogan()}}</h2>
+                        <p class="display-6 mb-0">{{$settings->slogan()}}</p>
 
                     </div>
                 </div>
@@ -131,355 +125,92 @@
         </div>
 
 
-        <h3 class="my-5" id="beneficiaries"><img src="{{asset('assets/imgs/zellig.svg')}}" style="width: 30px" alt="" class="me-2"> {{__('who.beneficiaries')}}</h3>
-
-        <div class="table-responsive">
-            @if(session()->get('locale') == 'ar')
-
-            <table class="table table-bordered rounded">
-                <tr class="table-primary">
-                    <th>{{__('الجهات المستفادة')}}</th>
-                    <th>{{__('المطلوب من التعامل معها')}}</th>
-                </tr>
-
-                <tr>
-                    <td>الأئمة والدعاة</td>
-                    <td>{{__('تأهيلهم ورفع كفاءتهم ومعالجة الصعوبات')}}</td>
-                </tr>
-
-                <tr>
-                    <td>{{__('المراكز الإسلامية')}}</td>
-                    <td>{{__('تطوير أداءها ودعوة القائمين عليها إلى الاتحاد')}}</td>
-                </tr>
-
-                <tr>
-                    <td>{{__('مؤسسات المجتمع المدني الأوروبية المسلمة والغير مسلمة والمؤسسات الحكومية.')}}</td>
-                    <td>{{__('البحث عن شراكات وتعاون وتنسيق معهم في إنجاز مشاريع مشتركة')}}</td>
-                </tr>
-
-                <tr>
-                    <td>{{__('العلماء والمؤسسات الخيرية والداعمون')}}</td>
-                    <td>{{__('التنسيق لتبني مشاريع الهيئة طلباً لدعمهم ووقوفهم مع الهيئة ومساندتها')}}</td>
-                </tr>
-
-                <tr>
-                    <td>{{__('الإعلام والإعلاميون')}}</td>
-                    <td>{{__('إيصال صوت الهيئة للجالية والمراكز الإسلامية والدعاة والرأي العام الأوروبي والإسلامي')}}</td>
-                </tr>
-
-                <tr>
-                    <td>{{__('المسلمون الجدد')}}</td>
-                    <td>{{__('تقديم الرعاية والتوجيه لهم')}}</td>
-                </tr>
-
-
-
-                <tr>
-                    <td>{{__('طلاب العلم')}}</td>
-                    <td>{{__('العناية بهم وإعدادهم لتحمل مسؤولياتهم في إدارة المراكز الاسلامية')}}</td>
-                </tr>
-
-            </table>
-
-
-                @elseif(session()->get('locale') == 'en')
-
-                <table class="table table-bordered rounded">
-                    <tr class="table-primary">
-                        <th>{{__('Beneficiaries')}}</th>
-                        <th>{{__('we are required to deal with')}}</th>
-                    </tr>
-
-                    <tr>
-                        <td>Imams and preachers</td>
-                        <td>Rehabilitating them, raising their efficiency and addressing their difficulties</td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Islamic Centers</td>
-                        <td>
-                            Developing their performances and inviting those who are responsible to be united.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Muslim and non Muslim European civil society and governmental institutions</td>
-                        <td>
-                            Aiming at partnership and coordination with them in order to realize common projects.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Scholars, charity institutions and supporters</td>
-                        <td>
-                            Using coordination in order that organization’s projects will be adopted through claiming their support and help.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Media and journalists</td>
-                        <td>
-                            Spreading the organization’s voice to the community, to the Islamic Centers, to the scholars and to Islamic and European public opinion.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-                        <td>New Muslims</td>
-                        <td>
-                            Offering them care and guidance
-                        </td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Students</td>
-                        <td>
-                            Taking care of them and preparing them to honour their responsibilities in Islamic centers’ management.
-                        </td>
-
-                    </tr>
-                </table>
-
-
-            @else
-
-                <table class="table table-bordered rounded">
-                    <tr class="table-primary">
-                        <th>{{__('Les parties prenantes')}}</th>
-                        <th>{{__('L’obligation de collaborer avec elles.')}}</th>
-                    </tr>
-
-                    <tr>
-                        <td>Les Imams et les prêcheurs</td>
-                        <td>Les réhabiliter tout en développant leurs compétences et en dissipant les obstacles.</td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Les Centres Islamiques</td>
-                        <td>
-                            Développer leur rendement et appeler les personnes qui y sont en charge à s’unir.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Les organismes de la société civile Européenne Musulmane et Non Musulmane ainsi que les organismes gouvernementaux</td>
-                        <td>
-                            Chercher des partenariats, des collaborations et une coordination avec eux dans le but de bâtir des projets communs.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Les savants, les associations caritatives et les donateurs </td>
-                        <td>
-                            Coordonner avec eux pour le parrainage des projets de l’Organisation en quête de leur soutien et de leur prise de position à nos côtés.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Les médias et les journalistes</td>
-                        <td>
-                            Acheminer la voix de l’Organisation auprès de la communauté, auprès des prêcheurs et de l’opinion publique Européenne et Musulmane.
-                        </td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Les nouveaux Musulmans</td>
-                        <td>
-
-                            Leur assurer un soutien et une orientation
-                        </td>
-
-                    </tr>
-
-                    <tr>
-                        <td>Les étudiants en théologie</td>
-                        <td>
-                            S’occuper d’eux et les préparer à la gestion des Centres Islamiques.
-                        </td>
-
-                    </tr>
-                </table>
-
-
-            @endif
-        </div>
-
-
-
-        <h3 class="my-5" id="countries"><img src="{{asset('assets/imgs/zellig.svg')}}" style="width: 30px" alt="" class="me-2"> {{__('who.countries')}}</h3>
-
-        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5  gy-5">
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.switzerland')}}</h4>
-                       <i class="fi fi-ch card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.france')}}</h4>
-                        <i class="fi fi-fr card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.italy')}}</h4>
-                        <i class="fi fi-it card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.spain')}}</h4>
-                        <i class="fi fi-es card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.austria')}}</h4>
-                        <i class="fi fi-at card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.sweden')}}</h4>
-                        <i class="fi fi-se card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.germany')}}</h4>
-                        <i class="fi fi-de card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.czech')}}</h4>
-                        <i class="fi fi-cz card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.malta')}}</h4>
-                        <i class="fi fi-mt card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.macedonia')}}</h4>
-                        <i class="fi fi-mk card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.hungary')}}</h4>
-                        <i class="fi fi-hu card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.ukraine')}}</h4>
-                        <i class="fi fi-ua card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.ireland')}}</h4>
-                        <i class="fi fi-ie card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.denmark')}}</h4>
-                        <i class="fi fi-dk card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.britain')}}</h4>
-                        <i class="fi fi-gb card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.belgium')}}</h4>
-                        <i class="fi fi-be card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.romania')}}</h4>
-                        <i class="fi fi-ro card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-                <div class="col border-0">
-                    <div class="card border-0">
-                        <h4 class="card-header border-0">{{__('who.finland')}}</h4>
-                        <i class="fi fi-fi card-img-top img-fluid"></i>
-                    </div>
-                </div>
-
-            <div class="col">
-                <div class="card border-0">
-                    <h4 class="card-header border-0">{{__('who.kosovo')}}</h4>
-                    <i class="fi fi-xk card-img-top img-fluid"></i>
-                </div>
-            </div>
-
-
-            <div class="col ">
-                <div class="card border-0">
-                    <h4 class="card-header border-0">{{__('who.netherlands')}}</h4>
-                    <i class="fi fi-nl card-img-top img-fluid"></i>
-                </div>
-            </div>
-
-        </div>
-
-
-        <h3 class="my-5" id="organisation-members"><img src="{{asset('assets/imgs/zellig.svg')}}" style="width: 30px" alt="" class="me-2"> {{__('home.organisation-members')}}</h3>
-
-        <div class="row g-4">
-            @foreach($members as $member)
-                <div class=" col-md-6 col-lg-4 col-xl-3" style="order: {{$member->order}};">
-                    <div class="card rounded-5 border-0 shadow">
-                        <div class="avatar" style="background-image: url('{{asset('storage/' . $member->avatar)}}')"></div>
-                        <div class="card-body text-center text-bg-primary">
-                            <h4 class="text-white">{{$member->full_name()}}</h4>
-                            <span>{{$member->occupation()}}</span>
-                        </div>
-                    </div>
-                </div>
+        <h2 class="h3 my-5" id="beneficiaries"><img src="{{asset('assets/imgs/zellig.svg')}}" style="width: 30px" alt="" class="me-2"> {{__('who.beneficiaries')}}</h2>
+
+        {{-- The pictures follow the order of the list in lang/{locale}/who.php --}}
+        @php $pictures = ['imams', 'centers', 'institutions', 'supporters', 'media', 'new-muslims', 'students']; @endphp
+        <ul class="groups">
+            @foreach(__('who.beneficiary-list') as $beneficiary => $work)
+                <li>
+                    <img src="{{asset('assets/imgs/groups/' . $pictures[$loop->index] . '.svg')}}" alt="" width="320" height="220" loading="lazy">
+                    <h3>{{$beneficiary}}</h3>
+                    <p>{{$work}}</p>
+                </li>
             @endforeach
+        </ul>
+
+
+
+        <h2 class="h3 my-5" id="countries"><img src="{{asset('assets/imgs/zellig.svg')}}" style="width: 30px" alt="" class="me-2"> {{__('who.countries')}}</h2>
+
+        <div class="country-grid">
+                <div class="country"><i class="fi fi-ch"></i> {{__('who.switzerland')}}</div>
+
+                <div class="country"><i class="fi fi-fr"></i> {{__('who.france')}}</div>
+
+                <div class="country"><i class="fi fi-it"></i> {{__('who.italy')}}</div>
+
+                <div class="country"><i class="fi fi-es"></i> {{__('who.spain')}}</div>
+
+                <div class="country"><i class="fi fi-at"></i> {{__('who.austria')}}</div>
+
+                <div class="country"><i class="fi fi-se"></i> {{__('who.sweden')}}</div>
+
+                <div class="country"><i class="fi fi-de"></i> {{__('who.germany')}}</div>
+
+                <div class="country"><i class="fi fi-cz"></i> {{__('who.czech')}}</div>
+
+                <div class="country"><i class="fi fi-mt"></i> {{__('who.malta')}}</div>
+
+                <div class="country"><i class="fi fi-mk"></i> {{__('who.macedonia')}}</div>
+
+                <div class="country"><i class="fi fi-hu"></i> {{__('who.hungary')}}</div>
+
+                <div class="country"><i class="fi fi-ua"></i> {{__('who.ukraine')}}</div>
+
+                <div class="country"><i class="fi fi-ie"></i> {{__('who.ireland')}}</div>
+
+
+                <div class="country"><i class="fi fi-dk"></i> {{__('who.denmark')}}</div>
+
+                <div class="country"><i class="fi fi-gb"></i> {{__('who.britain')}}</div>
+
+
+                <div class="country"><i class="fi fi-be"></i> {{__('who.belgium')}}</div>
+
+                <div class="country"><i class="fi fi-ro"></i> {{__('who.romania')}}</div>
+
+                <div class="country"><i class="fi fi-fi"></i> {{__('who.finland')}}</div>
+
+            <div class="country"><i class="fi fi-xk"></i> {{__('who.kosovo')}}</div>
+
+
+            <div class="country"><i class="fi fi-nl"></i> {{__('who.netherlands')}}</div>
+
         </div>
+
+
+        <h2 class="h3 my-5" id="organisation-members"><img src="{{asset('assets/imgs/zellig.svg')}}" style="width: 30px" alt="" class="me-2"> {{__('home.organisation-members')}}</h2>
+
+        <ul class="members">
+            @foreach($members->sortBy('order') as $member)
+                <li class="member">
+                    <div class="member__photo">
+                        <img {{photo_attributes($member->avatar, '(min-width: 1200px) 270px, (min-width: 576px) 45vw, 90vw')}} alt="" loading="lazy">
+                    </div>
+                    <h3>{{$member->full_name()}}</h3>
+                    <p>{{$member->occupation()}}</p>
+                </li>
+            @endforeach
+        </ul>
+
+        <section class="faq" aria-labelledby="faq-title">
+            <h2 class="h3 my-5" id="faq-title"><img src="{{asset('assets/imgs/zellig.svg')}}" style="width: 30px" alt="" class="me-2"> {{__('seo.faq.title')}}</h2>
+            @foreach($questions as $question => $answer)
+                <h3>{{$question}}</h3>
+                <p>{{$answer}}</p>
+            @endforeach
+        </section>
 
     </div>
 

@@ -18,7 +18,7 @@ class Posts extends Component
     }
 
     public function isVisible() {
-        if(count(Post::all()) < $this->perPage) {
+        if(Post::count() < $this->perPage) {
             $this->showBtn = false;
         }
 
@@ -27,6 +27,6 @@ class Posts extends Component
 
     public function render()
     {
-        return view('livewire.posts',['posts' => Post::latest()->paginate($this->perPage),'visible' => $this->isVisible()]);
+        return view('livewire.posts',['posts' => Post::with('category')->latest()->paginate($this->perPage),'visible' => $this->isVisible()]);
     }
 }

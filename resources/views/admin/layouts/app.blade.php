@@ -1,92 +1,68 @@
 @php
-$settings = \App\Models\Setting::first();
+    $settings = \App\Models\Setting::current();
+    $rtl = app()->getLocale() == 'ar';
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" dir="rtl">
+<html lang="{{app()->getLocale()}}" dir="{{$rtl ? 'rtl' : 'ltr'}}">
 <head>
-    <!-- Start Meta Tags -->
     <meta charset="UTF-8">
-    <meta name="theme-color" content="#62259933">
-    <link rel='icon' href='{{asset('assets/imgs/logo.svg')}}'>
-    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <!-- CSRF Token -->
-    <meta name="csrf-token" content="{{ csrf_token() }}">
-    <!-- End Meta Tags -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#2e3192">
+    <meta name="csrf-token" content="{{csrf_token()}}">
+    <title>@yield('title') | {{$settings?->display_name()}}</title>
 
-    <title>{{config('app.name')}} | @yield('title')</title>
-
-    <!-- Start Links Tags  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="{{asset('assets/css/admin.rtl.css')}}">
-    <link rel="stylesheet" href="{{asset('assets/css/bootstrap.rtl.css')}}">
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@6.6.6/css/flag-icons.min.css"
-    />
-    <link rel="stylesheet" href="{{asset('assets/css/admin.css')}}">
+    <link rel="icon" href="{{asset('assets/imgs/logo.svg')}}" type="image/svg+xml">
+    <link rel="preload" href="{{asset('assets/fonts/itfOmniaNaskh-Bold.otf')}}" as="font" type="font/otf" crossorigin>
+    <link rel="stylesheet" href="{{asset('assets/css/' . ($rtl ? 'bootstrap.rtl.css' : 'bootstrap.css'))}}">
+    <link rel="stylesheet" href="{{asset('assets/css/fonts.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/icons.css')}}">
+    <link rel="stylesheet" href="{{asset('assets/css/admin.css')}}?v={{filemtime(public_path('assets/css/admin.css'))}}">
+    <script src="{{asset('assets/iconify/icons.js')}}"></script>
+    <script src="{{asset('assets/iconify/iconify-icon.min.js')}}"></script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.form/4.3.0/jquery.form.min.js" integrity="sha384-qlmct0AOBiA2VPZkMY3+2WqkHtIQ9lSdAsAn5RUJD/3vA5MKDgSGcdmIv4ycVxyn" crossorigin="anonymous"></script>
 
-    <script>
-        $(window).on('load',function(){
-
-            $('.loader-container').fadeOut();
-            $('body').removeClass('overflow-hidden');
-        });
-    </script>
     @livewireStyles
-
-    <!-- End Links Tags  -->
-
+    <script>
+        // A photo whose file is missing shows the logo.
+        document.addEventListener('error', event => {
+            const image = event.target;
+            if (image.tagName !== 'IMG' || image.dataset.failed) return;
+            image.dataset.failed = true;
+            image.removeAttribute('srcset');
+            image.style.objectFit = 'contain';
+            image.src = '{{asset('assets/imgs/logo.svg')}}';
+        }, true);
+    </script>
 </head>
 <body class="overflow-hidden">
+<a class="skip-link" href="#content">{{__('access.skip')}}</a>
 
 <x-loader/>
 
-<!-- Start Side Bar -->
-
-<div id="app" >
+<div class="admin">
     @include('admin.layouts.side')
-</div>
 
-<!-- End Side Bar -->
-
-
-<!-- Start Content -->
-
-<div id="main">
-    <header class="mb-3">
-        <a href="#" class="burger-btn d-block d-xl-none">
-            <i class="bi bi-justify fs-3"></i>
-        </a>
-    </header>
-    <div class="page-heading  d-flex justify-content-between flex-column flex-md-row align-items-center">
-        <h3 class="mb-5 mb-md-0"><i class="@yield('icon')"></i> @yield('title')</h3>
-
-
-        <a href="{{url('/')}}" class="text-decoration-none"><i class="bi bi-arrow-return-right mx-2   align-middle"></i>{{__('forms.back-to-home')}}</a>
-        <div class="d-flex d-block align-items-center">
+    <div class="admin-main">
+        <header class="admin-header">
+            <button type="button" class="action d-xl-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="{{__('admin.menu')}}"><iconify-icon icon="ph:list"></iconify-icon></button>
+            <h1>@yield('title')</h1>
+            <a href="{{localized_url()}}" class="btn btn-link" target="_blank"><iconify-icon icon="ph:globe"></iconify-icon> <span class="d-none d-md-inline">{{__('admin.view')}}</span></a>
             <form action="{{route('logout')}}" method="POST">
                 @csrf
-                <button type="submit" class="link-primary btn"><i class="bi bi-box-arrow-in-left me-1 align-middle"></i>{{__('forms.log-out')}}</button>
+                <button class="btn btn-link"><iconify-icon icon="ph:sign-out"></iconify-icon> <span class="d-none d-md-inline">{{__('forms.log-out')}}</span></button>
             </form>
-        </div>
-    </div>
+        </header>
 
+        <main class="admin-content" id="content" tabindex="-1">
+            @if(session('success'))
+                <div class="alert alert-success" role="status">{{session('success')}}</div>
+            @endif
+            @if(session('failed'))
+                <div class="alert alert-danger" role="alert">{{session('failed')}}</div>
+            @endif
 
-
-
-
-    @yield('content')
-
-    @livewireScripts
-
-    <!-- End Content -->
-
-
+            @yield('content')
+        </main>
 
 @include('admin.layouts.footer')

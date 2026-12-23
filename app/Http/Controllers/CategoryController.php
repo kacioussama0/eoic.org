@@ -16,10 +16,8 @@ class CategoryController extends Controller
 
     public function index()
     {
-        $categories = Category::latest()->paginate(5);
-        $categoriesEN = Category::latest()->where('name_en','<>' , null)->paginate(5);
-        $categoriesFR = Category::latest()->where('name_fr', '<>' , null)->paginate(5);
-        return view('admin.categories.index',compact('categories','categoriesEN','categoriesFR'));
+        $categories = Category::withCount('posts')->latest()->paginate(15);
+        return view('admin.categories.index',compact('categories'));
     }
 
 

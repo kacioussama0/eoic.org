@@ -14,7 +14,7 @@ class VideoController extends Controller
      */
     public function index()
     {
-        $videos = Video::latest()->paginate(6);
+        $videos = Video::latest()->paginate(15);
         return view('admin.videos.index',compact('videos'));
     }
 
@@ -118,6 +118,22 @@ class VideoController extends Controller
 
     public function videos() {
         $videos = Video::where('is_published',1)->latest()->paginate(9);
+        abort_if($videos->isEmpty() && $videos->currentPage() > 1, 404);
+
+        foreach ($videos as $video) {
+            if ($video->youtubeId()) {
+                seo()->schema([
+                    '@type' => 'VideoObject',
+                    'name' => $video->title,
+                    'description' => $video->title,
+                    'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $video->youtubeId() . '/hqdefault.jpg',
+                    'uploadDate' => $video->created_at->toIso8601String(),
+                    'embedUrl' => 'https://www.youtube-nocookie.com/embed/' . $video->youtubeId(),
+                    'url' => $video->url,
+                ]);
+            }
+        }
+
         return view('videos',compact('videos'));
     }
 }

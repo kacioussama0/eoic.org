@@ -1,27 +1,15 @@
 @php
 
-    if(config('app.locale') == 'ar') {
-            $article = \App\Models\Category::where('name','مقالات')->first();
-             $Articles = \App\Models\Post::where('category_id',$article->id)->latest()->take(3)->get();
-             $Dialogue =  \App\Models\Category::where('name','حوارات')->first();
-             $Dialogues = \App\Models\Post::where('category_id',$Dialogue->id)->latest()->take(3)->get();
+    // The latest articles and dialogues are only displayed on the homepage.
+    if(is_home()) {
+        $latestIn = fn ($category) => $category ? \App\Models\Post::where('category_id', $category->id)
+            ->where('is_published', 'on')->readableIn()->latest()->take(3)->get() : collect();
 
-          }
-      elseif(config('app.locale') == 'fr') {
-
-            $article = \App\Models\Category::where('name_fr','Articles')->first();
-            $Articles = \App\Models\Post::where('category_id',$article->id)->where('title_fr' , '<>' , null)->latest()->take(3)->get();
-            $Dialogue =  \App\Models\Category::where('name_fr','Dialogues')->first();
-            $Dialogues = \App\Models\Post::where('category_id',$Dialogue->id)->where('title_fr','<>',null)->latest()->take(3)->get();
-      }else {
-            $article = \App\Models\Category::where('name_en','Articles')->first();
-            $Articles = \App\Models\Post::where('category_id',$article->id)->where('title_en' , '<>' , null)->latest()->take(3)->get();
-            $Dialogue =  \App\Models\Category::where('name_en','Dialogues')->first();
-            $Dialogues = \App\Models\Post::where('category_id',$Dialogue->id)->where('title_en','<>',null)->latest()->take(3)->get();
-      }
-
-
-
+        $articlesCategory = $categories->firstWhere('name', 'مقالات');
+        $dialoguesCategory = $categories->firstWhere('name', 'حوارات');
+        $Articles = $latestIn($articlesCategory);
+        $Dialogues = $latestIn($dialoguesCategory);
+    }
 
   $project = \App\Models\Project::latest()->first();
 
@@ -33,332 +21,87 @@
 
 
 @if(!empty($project))
-    <!-- ad widget-->
-    <div class="aside-widget d-lg-block d-none">
-        <a href="#">
-            <div class="section-title">
-                <h2 class="title">{{__('home.our-projects')}}</h2>
+    <section class="panel d-lg-block d-none">
+        <div class="panel__head"><h3>{{__('home.our-projects')}}</h3></div>
+        <h4 class="panel__title">{{$project->title()}}</h4>
+        <p class="panel__text">{{Str::limit(Str::squish(html_entity_decode(strip_tags((string) $project->description()))), 120)}}</p>
+        <div class="panel__foot">
+            <strong>{{$project->amount}} €</strong>
+            <a href="{{localized_url('donate')}}" class="donate-button">{{__('home.donate')}}</a>
+        </div>
+    </section>
+@endif
+
+
+@if(is_home())
+    @php
+        $prayerText = [
+            'geneva' => __('home.geneva'),
+            'mine' => __('home.my-location'),
+            'in' => __('home.prayer-in'),
+            'error' => __('home.prayer-error'),
+            'notFound' => __('home.place-not-found'),
+            'noPosition' => __('home.no-position'),
+        ];
+    @endphp
+    <section class="prayers" id="prayers" aria-labelledby="prayers-title" data-locale="{{app()->getLocale()}}" data-text="{{json_encode($prayerText)}}">
+        <header class="prayers__header">
+            <div class="prayers__title">
+                <h3 id="prayers-title">{{__('home.prayer-times')}}</h3>
+                <button type="button" class="prayers__place" data-bs-toggle="collapse" data-bs-target="#prayers-place" aria-expanded="false" aria-controls="prayers-place">
+                    <iconify-icon icon="ph:map-pin-light"></iconify-icon>
+                    <span class="visually-hidden">{{__('home.change-place')}}:</span>
+                    <span data-place>{{__('home.geneva')}}</span>
+                    <iconify-icon icon="ph:caret-down"></iconify-icon>
+                </button>
             </div>
+            <div class="collapse" id="prayers-place">
+                <form class="prayers__form">
+                    <label for="prayers-country">{{__('home.country')}}</label>
+                    <select id="prayers-country" name="country" class="form-select"></select>
+                    <label for="prayers-city">{{__('home.city-optional')}}</label>
+                    <input id="prayers-city" name="city" class="form-control" autocomplete="address-level2">
+                    <button type="submit" class="donate-button">{{__('home.show-times')}}</button>
+                    <button type="button" class="prayers__locate" data-locate><iconify-icon icon="ph:crosshair-simple"></iconify-icon> {{__('home.use-my-location')}}</button>
+                </form>
+            </div>
+            <div class="prayers__next" data-next hidden>
+                <span>{{__('home.next-prayer')}}</span>
+                <strong data-next-name></strong>
+                <span data-next-countdown></span>
+            </div>
+            <p class="prayers__date"><span data-gregorian></span><span data-hijri></span></p>
+        </header>
 
-                    <div class="card rounded-5 border-0">
-                        <div class="card-body">
-                            <h6 class="mt-1">{{$project->title()}}</h6>
-                            <p>{!! \Illuminate\Support\Str::limit($project->description(),100) !!}</p>
-                            <span class=" text-center">{{$project -> amount}} €</span>
-
-                        </div>
-                    </div>
-        </a>
-    </div>
-    <!-- /ad widget -->
-@endif
-
-
-@if(request()->is('/'))
-    <div class="card  mb-3  border-primary">
-        <div class="card-header p-0 bg-transparent  border-primary">
-            <h3 class=" my-0 p-3">
-                <span class="text-center">
-                    <i class="fa-light fa-mosque me-2 text-primary"></i>
-                    <span class="">{{__('home.prayer-times')}}</span>
-                </span>
-                <div class="fw-normal fs-6 mt-2 d-flex justify-content-between flex-column align-items-center"  id="prayer-date">
-
-                </div>
-
-            </h3>
-        </div>
-
-        <div class="card-body p-0">
-            <ul class="list-group border-0" id="prayers">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>{{__('home.fajr')}}</span>
+        <p class="prayers__error" data-error role="alert" hidden></p>
+        <ul>
+            @foreach(['Fajr' => 'moon-light', 'Sunrise' => 'sun-horizon-light', 'Dhuhr' => 'sun-light', 'Asr' => 'cloud-sun-light', 'Maghrib' => 'sun-dim-light', 'Isha' => 'moon-stars-light'] as $prayer => $icon)
+                <li data-prayer="{{$prayer}}">
+                    <iconify-icon icon="ph:{{$icon}}"></iconify-icon>
+                    <span>{{__('home.' . strtolower($prayer))}}</span>
+                    <time>--:--</time>
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>{{__('home.sunrise')}}</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>{{__('home.dhuhr')}}</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>{{__('home.asr')}}</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>{{__('home.maghrib')}}</span>
-                </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
-                    <span>{{__('home.isha')}}</span>
-                </li>
-            </ul>
-
-        </div>
-
-    </div>
+            @endforeach
+        </ul>
+    </section>
 
 @endif
 
-    @if(request()->is('/') )
+    @if(is_home() )
 
         @if(count($Articles))
-        <div class="card rounded-4  overflow-hidden border-primary mb-3 d-lg-block d-none">
-            <div class="card-header p-0 bg-transparent border-primary">
-                <h3 class=" my-0 p-3">
-                    <a href="{{url('category/Posts')}}" class="link-primary"><img src="{{asset('assets/imgs/zellig.svg')}}" style="width: 30px" alt="" class="me-2"> {{__('home.posts')}} </a>
-                </h3>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    @foreach($Articles as $post)
-
-                        <div class="post post-row border-bottom  border-primary border-opacity-25">
-                            <div>
-
-                                <h6 class="post-title mb-2"><a href="{{url('posts/' . $post  -> slug())}}">{{$post -> title()}}</a></h6>
-                                <p class="mb-1">{!! Str::limit(strip_tags($post -> content()) ,100)!!}</p>
-
-                                <ul class="post-meta">
-                                    <li>{{$post ->created_at -> diffForHumans()}}</li>
-                                </ul>
-
-                                <div>
-
-                                </div>
-
-                            </div>
-                        </div>
-
-
-                    @endforeach
-                </div>
-            </div>
-        </div>
+            <x-side-posts :title="__('home.posts')" :url="$articlesCategory->url()" :posts="$Articles"/>
         @endif
-    @if(count($Dialogues))
-        <div class="card rounded-4  overflow-hidden border-primary mb-3 d-lg-block d-none">
-            <div class="card-header p-0 bg-transparent border-primary">
-                <h3 class=" my-0 p-3">
-                    <a href="{{url('category/Posts')}}" class="link-primary"><img src="{{asset('assets/imgs/zellig.svg')}}" style="width: 30px" alt="" class="me-2"> {{__('forms.dialogues')}}</a>
-                </h3>
-            </div>
-            <div class="card-body">
-                <div class="row">
-                    @foreach($Dialogues as $post)
 
-                        <div class="post post-row border-bottom  border-primary border-opacity-25">
-                            <div>
-
-                                <h6 class="post-title mb-2"><a href="{{url('posts/' . $post  -> slug())}}">{{$post -> title()}}</a></h6>
-                                <p class="mb-1">{!! Str::limit(strip_tags($post -> content()) ,100)!!}</p>
-
-                                <ul class="post-meta">
-                                    <li>{{$post ->created_at -> diffForHumans()}}</li>
-                                </ul>
-
-                                <div>
-
-                                </div>
-
-                            </div>
-                        </div>
-
-                    @endforeach
-                </div>
-            </div>
-        </div>
+        @if(count($Dialogues))
+            <x-side-posts :title="__('forms.dialogues')" :url="$dialoguesCategory->url()" :posts="$Dialogues"/>
+        @endif
 
     @endif
-
-    @else
-    <!-- category widget -->
-    <div class="aside-widget ">
-        <div class="section-title">
-            <h2 class="title ">{{__('home.categories')}}</h2>
-        </div>
-        <div class="category-widget">
-            <ul>
-
-
-                @foreach($categories as $category)
-
-                    @if(count($category -> posts))
-                        <li><a href="{{route('category.show',$category->name())}}">{{$category -> name()}} </a></li>
-                    @endif
-                @endforeach
-
-            </ul>
-        </div>
-    </div>
-    <!-- /category widget -->
-
-
-        @if(!empty($tags))
-
-        <div class="aside-widget">
-            <div class="section-title">
-                <h2 class="title">{{__('home.tags')}}</h2>
-            </div>
-            <div class="category-widget">
-                <ul>
-
-
-                    @foreach($tags as $tag)
-
-
-                            <li><a href="{{url('tag/'.$tag -> id)}}">{{$tag ->name()}}</a></li>
-
-                    @endforeach
-
-                </ul>
-            </div>
-        </div>
-    @endif
-    @endif
-</div>
-</div>
-</div>
 </div>
 
 @section('side-scripts')
-
-
-
-
-    <script>
-
-        function dayFr(day) {
-            let days = [
-                'Dimanche',
-                'Lundi',
-                'Mardi',
-                'Mercredi',
-                'Jeudi',
-                'Venderedi',
-                'Samedi'
-            ]
-
-            return days[day];
-        }
-
-
-        function dayAR(day) {
-            let days = [
-                'الأحد',
-                'الإثنين',
-                'الثلاثاء',
-                'الأربعاء',
-                'الخميس',
-                'الجمعة',
-                'السبت'
-            ]
-
-            return days[day];
-        }
-
-
-        function monthFR(month) {
-            let months = [
-                'Janvier',
-                'Fevrier',
-                'Mars',
-                'Avril',
-                'May',
-                'Juin',
-                'Juillet',
-                'Aout',
-                'Septembre',
-                'Octobre',
-                'Novombre',
-                'Decembre',
-            ]
-
-            return months[month];
-        }
-
-
-        function monthAR(month) {
-            let months = [
-                'جانفي',
-                'فيفري',
-                'مارس',
-                'أفريل',
-                'ماي',
-                'جوان',
-                'جويلية',
-                'أوت',
-                'سبتمبر',
-                'أوكتوبر',
-                'نوفمبر',
-                'ديسمبر',
-            ]
-
-            return months[month];
-        }
-
-
-
-        const obj = {
-            city: 'Geneva',
-            country: 'switzerland',
-            method: 1,
-            year: new Date().getFullYear(),
-            month: new Date().getMonth() + 1,
-            day: new Date().getDate(),
-        }
-
-        let prayers = [];
-
-
-        $.ajax({
-            url: `https://api.aladhan.com/v1/calendarByCity?city=${obj.city}&country=${obj.country}&method=${obj.method}&month=${obj.month}&year=${obj.year}`,
-            method: 'GET'
-        }).done((response)=> {
-            prayers = response.data[obj.day - 1];
-
-            let day = '';
-            let month = '';
-
-            @if(config('app.locale') == 'ar')
-
-                day = dayAR(new Date().getDay());
-                month = monthAR(new Date().getMonth());
-
-            @elseif(config('app.locale') == 'fr')
-
-                day = dayFr(new Date().getDay());
-                month = monthFR(new Date().getMonth());
-
-
-            @else
-                day = prayers.date.gregorian.weekday.en;
-                month = prayers.date.gregorian.month.en;
-            @endif
-
-            let prayerDate = document.querySelector('#prayer-date');
-
-            prayerDate.innerHTML = `
-
-            <span class="text-muted">${day} ${prayers.date.gregorian.day}, ${month} ${prayers.date.gregorian.year}</span>
-            <span class="text-muted"> ${prayers.date.hijri.day} ${prayers.date.hijri.month.en}  | ${prayers.date.hijri.year} </span>
-
-            `;
-
-            let timing = document.querySelectorAll('#prayers li');
-            let times = [
-                prayers.timings.Fajr,
-                prayers.timings.Sunrise,
-                prayers.timings.Dhuhr,
-                prayers.timings.Asr,
-                prayers.timings.Maghrib,
-                prayers.timings.Isha,
-            ]
-            for(let time in timing) {
-                timing[time].innerHTML += "<span>" + times[time].slice(0,times[time].length - 6)  + "</span>";
-            }
-
-
-        })
-
-
-    </script>
-
+@if(is_home())
+    <script src="{{asset('assets/js/prayer-times.js')}}"></script>
+@endif
 @endsection

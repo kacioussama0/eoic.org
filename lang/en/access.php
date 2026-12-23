@@ -1,0 +1,32 @@
+<?php
+
+// Texts of the reading aids and for screen readers.
+return [
+    'skip' => 'Skip to content',
+    'title' => 'Accessibility',
+    'listen' => 'Listen to the article',
+    'listen_page' => 'Listen to this page',
+    'listening' => 'Reading aloud',
+    'play' => 'Continue reading',
+    'pause' => 'Pause',
+    'stop' => 'Stop',
+    'voice' => 'Voice',
+    'speed' => 'Speed',
+    'end' => 'Reading finished',
+    'no_voice' => 'This device has no voice for this language. You can add one in its settings, under text-to-speech.',
+    'silent' => 'This browser cannot read this language aloud on your device. Please try another browser, such as Safari or Edge.',
+    'size' => 'Text size',
+    'contrast' => 'High contrast',
+    'contrast_about' => 'Darker text and clearer borders',
+    'links' => 'Underline links',
+    'links_about' => 'Easier to tell apart from text',
+    'spacing' => 'More space between lines',
+    'spacing_about' => 'Makes long texts easier to follow',
+    'still' => 'Stop motion',
+    'still_about' => 'No animations or moving slides',
+    'reset' => 'Reset everything',
+    'new_tab' => 'opens in a new tab',
+    'found' => 'Results: :count',
+    'articles' => 'Articles',
+    'required' => 'All fields are required.',
+];

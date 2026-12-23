@@ -31,6 +31,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
-   
+    // AI assistant of the admin forms. Key: https://platform.openai.com/api-keys
+    'openai' => [
+        'key' => env('OPENAI_API_KEY'),
+        'model' => env('OPENAI_MODEL', 'gpt-6.2-sol'),
+        'url' => env('OPENAI_BASE_URL', 'https://api.openai.com/v1'),
+    ],
 
 ];
