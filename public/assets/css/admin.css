@@ -125,6 +125,18 @@ form > .btn.w-100 { width: auto !important; min-width: 200px; margin-top: 8px; }
 .ck-editor__editable { min-height: 280px; }
 .alert { border-radius: 12px; }
 
+/* Article form: a card for each language, and every field apart from the next */
+.form-section { margin-bottom: 24px; padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.form-section > :is(.form-group, .tag-field) { margin: 0 !important; padding-block: 22px; }
+.form-section > :is(.form-group, .tag-field) + :is(.form-group, .tag-field), .form-section > script + .form-group { border-top: 1px solid var(--line); }
+.form-section > :last-child { padding-bottom: 0; }
+.form-section .form-language { margin-bottom: 0; }
+.form-section .form-switch { display: flex; align-items: center; gap: 12px; padding-inline-start: 0; }
+.form-section .form-switch .form-check-input { float: none; flex: none; margin: 0; }
+.form-section .form-switch .form-label { margin: 0; }
+.form-section .editor-count { margin-bottom: 0; }
+.form-photo { display: block; width: 250px; max-width: 100%; height: auto; margin-top: 12px; border-radius: 10px; }
+
 /* Confirmation */
 .confirm { width: min(440px, calc(100vw - 32px)); padding: 28px; border: 0; border-radius: 18px; color: inherit; box-shadow: 0 24px 60px rgba(26, 28, 84, .35); }
 .confirm::backdrop { background: rgba(26, 28, 84, .55); }
@@ -211,7 +223,7 @@ form > .btn.w-100 { width: auto !important; min-width: 200px; margin-top: 8px; }
 /* First stop for keyboards and screen readers */
 .skip-link { position: fixed; z-index: 10000; inset-block-start: 8px; inset-inline-start: 8px; padding: 12px 20px; border-radius: 8px; background: #fc0; color: #1a1c54; font-weight: 700; }
 .skip-link:not(:focus) { transform: translateY(-200%); }
-#content:focus { outline: none; }
+#admin-main:focus { outline: none; }
 
 .admin .form-check-input[type=radio], .admin .form-check-input[type=checkbox]:not([role=switch]) { width: 24px; height: 24px; margin-top: 0; }
 .admin .form-switch .form-check-input { width: 48px; height: 26px; margin-top: 0; }

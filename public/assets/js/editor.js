@@ -6,7 +6,7 @@ window.editors = {};
     const heading = (level, ...also) => ({ model: `heading${level}`, view: `h${level}`, title: `Heading ${level - 1}`, class: `ck-heading_heading${level}`, ...(also.length && { upcastAlso: also }) });
 
     for (const [name, content] of Object.entries(JSON.parse(fields))) {
-        const area = document.getElementById(name);
+        const area = document.querySelector(`textarea[name="${name}"]`);
         if (!area) continue;
 
         C.ClassicEditor.create(area, {

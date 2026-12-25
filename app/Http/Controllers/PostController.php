@@ -60,7 +60,8 @@ class PostController extends Controller
             'new_tags.*.name' => 'required|string|min:2|max:50',
             'new_tags.*.name_en' => 'nullable|string|max:50',
             'new_tags.*.name_fr' => 'nullable|string|max:50',
-            'category' => 'required',
+            'category' => 'required|exists:categories,id',
+            'created_at' => 'nullable|date',
             'content' => 'required|min:20',
 
             'image'=> [
@@ -116,7 +117,7 @@ class PostController extends Controller
             'content_fr' => $request['content_fr'],
             'content_en' => $request['content_en'],
             'created_by' => Auth::id(),
-            'created_at' => $request -> created_at,
+            'created_at' => $request->created_at ?: now(),
             'is_published' => ($request->is_published == null) ? null : 'on' ,
             'image' => $image,
             'image_en' => $imageEN ? $imageEN : $image,
@@ -171,7 +172,8 @@ class PostController extends Controller
             'new_tags.*.name' => 'required|string|min:2|max:50',
             'new_tags.*.name_en' => 'nullable|string|max:50',
             'new_tags.*.name_fr' => 'nullable|string|max:50',
-            'category' => 'required',
+            'category' => 'required|exists:categories,id',
+            'created_at' => 'nullable|date',
             'content' => 'required|min:20',
 
             'image'=> [
@@ -218,17 +220,13 @@ class PostController extends Controller
 
         if(!empty($request->file('image_en'))) {
 
-            if($post -> image_en != $post -> image) {
-                unlink(public_path("storage/" . $post->image_en));
-            }
+            $this->deleteReplaced($post, 'image_en');
             $imageEN = $request->file('image_en')->store('posts/en/','public');
         }
 
         if(!empty($request->file('image_fr'))) {
 
-            if($post -> image_fr != $post -> image) {
-                unlink(public_path("storage/" . $post->image_fr));
-            }
+            $this->deleteReplaced($post, 'image_fr');
 
             $imageFR = $request->file('image_fr')->store('posts/fr/','public');
         }
@@ -251,7 +249,7 @@ class PostController extends Controller
             'content_fr' => $request['content_fr'],
             'content_en' => $request['content_en'],
             'created_by' => Auth::id(),
-            'created_at' => $request -> created_at,
+            'created_at' => $request->created_at ?: $post->created_at,
             'is_published' => ($request->is_published == null) ? null : 'on' ,
             'image' => $image ? $image : $post -> image,
             'image_en' => $imageEN ? $imageEN : $post -> image_en,
@@ -284,6 +282,16 @@ class PostController extends Controller
         )->id);
 
         return collect($request->tags)->map(fn ($id) => (int) $id)->concat($new)->unique()->values()->all();
+    }
+
+    /** Removes the photo a new one replaces, unless another language shows the same one. A missing file is no problem. */
+    private function deleteReplaced(Post $post, string $column): void
+    {
+        $others = collect(['image', 'image_en', 'image_fr'])->reject(fn ($name) => $name === $column)->map(fn ($name) => $post->$name);
+
+        if(filled($post->$column) && !$others->contains($post->$column)) {
+            Storage::disk('public')->delete($post->$column);
+        }
     }
 
     private function slug(?string $typed, ?string $stored, ?string $title, string $locale): string

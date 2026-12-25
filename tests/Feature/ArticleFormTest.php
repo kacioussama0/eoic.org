@@ -164,6 +164,39 @@ class ArticleFormTest extends TestCase
         $this->assertSame('geneva-2026', $post->fresh()->slug_en);
     }
 
+    public function test_no_field_shares_its_id_with_another_element(): void
+    {
+        // The text editor once replaced the whole form, because the page around it was also called "content".
+        $post = Post::create($this->article(['slug' => 'x', 'image' => 'x', 'category_id' => $this->category->id]));
+
+        foreach (['posts/create', "posts/$post->id/edit", 'projects/create', 'magazines/create', 'news/create'] as $page) {
+            preg_match_all('/<[a-z][^>]*\sid="([^"]+)"/', $this->get("/admin/$page")->assertOk()->getContent(), $found);
+            $this->assertSame([], array_values(array_diff_assoc($found[1], array_unique($found[1]))), $page);
+        }
+    }
+
+    public function test_photos_can_be_replaced_and_choices_survive_an_error(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('posts/fr/old.jpg', 'x');
+        Storage::disk('public')->put('posts/ar/a.jpg', 'x');
+        $post = Post::create($this->article(['slug' => 'x', 'image' => 'posts/ar/a.jpg', 'image_en' => 'posts/en/gone.jpg', 'image_fr' => 'posts/fr/old.jpg', 'category_id' => $this->category->id, 'is_published' => 'on', 'created_at' => '2026-01-02 10:00']));
+        $form = $this->article(['category' => $this->category->id, 'created_at' => '']);
+
+        $this->put("/admin/posts/$post->id", $form + ['image_en' => UploadedFile::fake()->image('e.jpg'), 'image_fr' => UploadedFile::fake()->image('f.jpg')])->assertSessionHasNoErrors()->assertRedirect();
+        $post->refresh();
+        Storage::disk('public')->assertExists([$post->image, $post->image_en, $post->image_fr])->assertMissing('posts/fr/old.jpg');
+        $this->assertSame('2026-01-02 10:00', $post->created_at->format('Y-m-d H:i'));
+
+        $post->update(['is_published' => 'on']);
+        $edit = "/admin/posts/$post->id/edit";
+        $this->from($edit)->put("/admin/posts/$post->id", ['title' => 'x', 'created_at' => '2026-05-06T07:08'] + $form)->assertSessionHasErrors('title');
+        $html = $this->get($edit)->assertOk()->assertSee('value="2026-05-06T07:08"', false)->getContent();
+        $this->assertDoesNotMatchRegularExpression('/id="is_published"[^>]*checked/', $html);
+
+        $this->put("/admin/posts/$post->id", ['category' => 999] + $form)->assertSessionHasErrors('category');
+    }
+
     public function test_link_codes_are_unique_and_reversible(): void
     {
         $codes = array_map(fn ($id) => LinkCode::encode($id, 'posts'), range(1, 3000));

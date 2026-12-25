@@ -36,7 +36,7 @@
     </script>
 </head>
 <body class="overflow-hidden">
-<a class="skip-link" href="#content">{{__('access.skip')}}</a>
+<a class="skip-link" href="#admin-main">{{__('access.skip')}}</a>
 
 <x-loader/>
 
@@ -54,7 +54,8 @@
             </form>
         </header>
 
-        <main class="admin-content" id="content" tabindex="-1">
+        {{-- Not "content": that is the id of the article's text field. --}}
+        <main class="admin-content" id="admin-main" tabindex="-1">
             @if(session('success'))
                 <div class="alert alert-success" role="status">{{session('success')}}</div>
             @endif

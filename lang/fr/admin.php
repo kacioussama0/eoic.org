@@ -27,4 +27,5 @@ return [
     'logo' => 'Site',
     'male' => 'Homme',
     'female' => 'Femme',
+    'article-details' => 'Catégorie, mots-clés et publication',
 ];
